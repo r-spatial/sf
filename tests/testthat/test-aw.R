@@ -40,8 +40,7 @@ expect_equal(st_interpolate_aw(x, to, extensive = TRUE, weights = "a")$s, c(4.5/
 x = st_sf(s = 20, geom = st_sfc(sq(-1, .5, 1)))
 st_agr(x) = "constant"
 
-# FIXME:
-# expect_equal(st_interpolate_aw(x, to, extensive = TRUE, weights = "a", keep_NA = TRUE)$s, c(NA_real_,NA_real_))
+expect_equal(st_interpolate_aw(x, to, extensive = TRUE, weights = "a", keep_NA = TRUE)$s, c(NA_real_,NA_real_))
 
 geom = st_sfc(
   sq(0, 0, 1),

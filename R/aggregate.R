@@ -296,10 +296,7 @@ st_interpolate_aw.stars = function(x, to, extensive, ...) {
 			dm = stars::st_dimensions(x)
 			dm[[1]] = NULL
 			attr(dm, "raster")$dimensions = c(NA_character_, NA_character_)
-			g = st_geometry(to)
-			# this is ugly, but stars does not export stars:::create_dimension():
-			dm[[1]] = structure(list(from = 1L, to = length(g), offset = NA_real_, delta = NA_real_,
-							refsys = st_crs(g), point = any(st_dimension(g) > 0), values = g), class = "dimension")
+			dm[[1]] = stars::create_dimension(values = st_geometry(to))
 			names(dm)[1] = "geometry"
 			if (length(dm) == 1L)
 				ret = lapply(ret, function(v) structure(as.vector(v), dim = nrow(v)))
@@ -353,9 +350,7 @@ interpolate_aw_sf_stars = function(x, to, extensive, ..., keep_NA = keep_NA, na.
 	dm = stars::st_dimensions(to)[1:2]
 	if (ncol(x) > 1) {
 		dim(ret) = c(dim(to)[1:2], ncol(x))
-		dm[["attribute"]] = structure(list(from = 1L, to = ncol(x), offset = NA_real_, delta = NA_real_,
-						 refsys = NA_character_, point = any(st_dimension(g) > 0), 
-						 values = dimnames(x)[[2]]), class = "dimension")
+		dm[["attribute"]] = stars::create_dimension(values = dimnames(x)[[2]], point = any(st_dimension(g) > 0))
 	} else
 		dim(ret) = dim(to)[1:2]
 	stars::st_as_stars(list(attributes = ret), dimensions = dm)
@@ -370,6 +365,7 @@ dasymetric = function(x, to, extensive, keep_NA, include_non_intersected) {
 	i = st_intersection(st_geometry(x), st_geometry(to), dimensions = "polygon")
 	idx = attr(i, "idx")
 	st_geometry(x) = NULL
+	df0 = x[0,,drop=FALSE]
 	stopifnot(!("...x_s" %in% names(x))) # avoid overwrite
 	x = x[idx[,1], , drop=FALSE] # x attributes corresponding to each area of i
 	i = st_set_geometry(x[idx[,1], , drop = FALSE], i) # add geometry
@@ -411,13 +407,13 @@ dasymetric = function(x, to, extensive, keep_NA, include_non_intersected) {
 	if (length(x[[1]]))
 		x = aggregate(x, list(idx2), sum)
 	else {
-		x = data.frame(x)
+		x = df0 # empty, but with the right column names
 		x$Group.1 = integer(0)
 	}
 	df = if (keep_NA) {
 			ix = rep(NA_integer_, length(to))
 			ix[x$Group.1] = seq_along(x$Group.1)
-			st_sf(x[ix,], geometry = st_geometry(to))
+			st_sf(x[ix,,drop = FALSE], geometry = st_geometry(to))
 		} else
 			st_sf(x, geometry = st_geometry(to)[x$Group.1], row.names = x$Group.1)
 	# clean up:
