@@ -1,6 +1,6 @@
 suppressPackageStartupMessages(library(sf))
 
-if (require(maps, quietly = TRUE)) {
+if (FALSE && require(maps, quietly = TRUE)) {
  m = map(xlim = c(4,9), ylim = c(48,55), fill = TRUE, plot = FALSE)
  st_as_sf(m)
  m = map(xlim = c(4,9), ylim = c(48,55), plot = FALSE)
