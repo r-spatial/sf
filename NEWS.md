@@ -1,5 +1,7 @@
 # version 1.1-4
 
+* better retain attributes through tidyverse methods; #2616 by @bart1
+
 * Keep geometries when a neighboring collection is empty; #2639
 
 * Print the underlying geometry type for sfc subclasses; #2638 
