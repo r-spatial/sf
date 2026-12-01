@@ -217,8 +217,8 @@ if (require(spatstat.geom)) {
 #> Loading required package: spatstat.geom
 #> Loading required package: spatstat.data
 #> Loading required package: spatstat.univar
-#> spatstat.univar 3.2-0
-#> spatstat.geom 3.8-3
+#> spatstat.univar 3.2-1
+#> spatstat.geom 3.8-4
 #> Simple feature collection with 647 features and 4 fields
 #> Geometry type: POINT
 #> Dimension:     XY
@@ -251,7 +251,7 @@ if (require(spatstat.linnet)) {
 #> The following object is masked from ‘package:dplyr’:
 #> 
 #>     collapse
-#> spatstat.explore 3.8-3
+#> spatstat.explore 3.8-5
 #> Loading required package: spatstat.model
 #> Loading required package: rpart
 #> spatstat.model 3.7-2
