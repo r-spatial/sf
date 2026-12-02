@@ -6,7 +6,7 @@
 
 * increase minimum PROJ requirement from 4.8.0 to 6.0.0 (released Mar 1, 2019); #2641
 
-* for the planar case `st_intersection()` accepts `dimensions = "polygon"` (`"lines"`, `"points"`) to _only_ return polygons (lines, points)
+* `st_intersection()` accepts `dimensions = c("point" "polyline", "polygon")` (choose 1, 2 or 3) to constrain geometries returned
 
 * optimize `st_interpolate_aw()` for regular gridded source or target geometries (using `GEOS::GEOSGridIntersectionFractions()` which requires GEOS >= 3.14); #2624, and also for the case where both `x` and `to` are regular or rectilinear (`stars`) rasters; #2624
 
