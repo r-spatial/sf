@@ -72,7 +72,7 @@ The four possible cases then are:
 
 The following seven simple feature types are the most common, and are
 for instance the only ones used for
-[GeoJSON](https://www.rfc-editor.org/rfc/rfc7946):
+[GeoJSON](https://www.rfc-editor.org/info/rfc7946/):
 
 | type | description |
 |----|----|
