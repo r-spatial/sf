@@ -11,10 +11,9 @@
 - increase minimum PROJ requirement from 4.8.0 to 6.0.0 (released Mar 1,
   2019); [\#2641](https://github.com/r-spatial/sf/issues/2641)
 
-- for the planar case
-  [`st_intersection()`](https://r-spatial.github.io/sf/reference/geos_binary_ops.md)
-  accepts `dimensions = "polygon"` (`"lines"`, `"points"`) to *only*
-  return polygons (lines, points)
+- [`st_intersection()`](https://r-spatial.github.io/sf/reference/geos_binary_ops.md)
+  accepts `dimensions = c("point" "polyline", "polygon")` (choose 1, 2
+  or 3) to constrain geometries returned
 
 - optimize
   [`st_interpolate_aw()`](https://r-spatial.github.io/sf/reference/interpolate_aw.md)

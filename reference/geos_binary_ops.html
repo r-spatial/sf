@@ -52,7 +52,7 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">st_intersection</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">...</span>, by_element <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'sfc'</span></span>
-<span><span class="fu">st_intersection</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu">st_intersection</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, dimensions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"point"</span>, <span class="st">"polyline"</span>, <span class="st">"polygon"</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'sf'</span></span>
 <span><span class="fu">st_intersection</span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, <span class="va">...</span><span class="op">)</span></span>
@@ -85,6 +85,11 @@
 
 <dt id="arg-by-element">by_element<a class="anchor" aria-label="anchor" href="#arg-by-element"></a></dt>
 <dd><p>logical; if <code>TRUE</code>, return pair-wise computed geometries, rather than set-wise; can be used for all binary operations</p></dd>
+
+
+<dt id="arg-dimensions">dimensions<a class="anchor" aria-label="anchor" href="#arg-dimensions"></a></dt>
+<dd><p>character; one or more of <code>point</code>, <code>polyline</code> or <code>polygon</code> (by default, all three); selecting constrains
+the geometries returned by <em>binary</em> <code>st_intersection()</code></p></dd>
 
 
 <dt id="arg-tolerance">tolerance<a class="anchor" aria-label="anchor" href="#arg-tolerance"></a></dt>

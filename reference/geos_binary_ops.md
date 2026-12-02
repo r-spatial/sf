@@ -9,7 +9,7 @@ collections
 st_intersection(x, y, ..., by_element = FALSE)
 
 # S3 method for class 'sfc'
-st_intersection(x, y, ...)
+st_intersection(x, y, dimensions = c("point", "polyline", "polygon"), ...)
 
 # S3 method for class 'sf'
 st_intersection(x, y, ...)
@@ -43,6 +43,12 @@ st_snap(x, y, tolerance)
 
   logical; if `TRUE`, return pair-wise computed geometries, rather than
   set-wise; can be used for all binary operations
+
+- dimensions:
+
+  character; one or more of `point`, `polyline` or `polygon` (by
+  default, all three); selecting constrains the geometries returned by
+  *binary* `st_intersection()`
 
 - tolerance:
 
