@@ -13,7 +13,7 @@
 \usage{
 st_intersection(x, y, ..., by_element = FALSE)
 
-\method{st_intersection}{sfc}(x, y, ...)
+\method{st_intersection}{sfc}(x, y, dimensions = c("point", "polyline", "polygon"), ...)
 
 \method{st_intersection}{sf}(x, y, ...)
 
@@ -33,6 +33,9 @@ st_snap(x, y, tolerance)
 \item{...}{arguments passed on to \link[s2]{s2_options}}
 
 \item{by_element}{logical; if \code{TRUE}, return pair-wise computed geometries, rather than set-wise; can be used for all binary operations}
+
+\item{dimensions}{character; one or more of \code{point}, \code{polyline} or \code{polygon} (by default, all three); selecting constrains
+the geometries returned by \emph{binary} \code{st_intersection()}}
 
 \item{tolerance}{tolerance values used for \code{st_snap}; numeric value or object of class \code{units}; may have tolerance values for each feature in \code{x}}
 }

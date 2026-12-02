@@ -62,7 +62,7 @@ Type 'q()' to quit R.
 Error in st_geos_binop("intersects", x, y, sparse = sparse, prepared = prepared,  : 
   length(x) == length(y) is not TRUE
 > try(st_intersection(st_sfc(b0, b1), st_sfc(a0), by_element = TRUE))
-Error in geos_op2_geom("intersection", x, y, ..., dimension = dimension) : 
+Error in geos_op2_geom("intersection", x, y, dimensions = dimensions,  : 
   length(x) == length(y) is not TRUE
 > 
 > # distance: non-POINT geometries
@@ -77,4 +77,4 @@ Error in geos_op2_geom("intersection", x, y, ..., dimension = dimension) :
 > 
 > proc.time()
    user  system elapsed 
-  1.855   0.086   0.487 
+  1.781   0.088   0.520 

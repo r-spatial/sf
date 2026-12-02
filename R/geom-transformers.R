@@ -859,10 +859,26 @@ geos_op2_df = function(x, y, geoms) {
 	st_sf(df, sf_column_name = attr(x, "sf_column"))
 }
 
+get_dimension = function(x, options = c("point", "polyline", "polygon")) {
+    result <- match(x, options)
+    if (any(is.na(result))) {
+        stop(sprintf("`dimensions` must be one of %s", paste0("\"", 
+            options, "\"", collapse = ", ")), call. = FALSE)
+    }
+	ret = 0
+	if (1 %in% result) 
+		ret = ret + 1
+	if (2 %in% result) 
+		ret = ret + 2
+	if (3 %in% result) 
+		ret = ret + 4
+	ret
+}
+
 # after checking identical crs,
 # call geos_op2 function op on x and y:
 # DE-9IM compliant should use model = "closed", more robust seems:
-geos_op2_geom = function(op, x, y, ..., by_element = FALSE, model = "semi-open", dimension = -1L) {
+geos_op2_geom = function(op, x, y, dimensions = c("point", "polyline", "polygon"), ..., by_element = FALSE, model = "semi-open") {
 	stopifnot(st_crs(x) == st_crs(y))
 	x = st_geometry(x)
 	y = st_geometry(y)
@@ -874,7 +890,7 @@ geos_op2_geom = function(op, x, y, ..., by_element = FALSE, model = "semi-open",
 				difference = s2::s2_difference,
 				sym_difference = s2::s2_sym_difference,
 				union = s2::s2_union, stop("invalid operator"))
-			st_as_sfc(fn(x, y, s2::s2_options(model = model, ...)), crs = st_crs(x))
+			st_as_sfc(fn(x, y, s2::s2_options(model = model, dimensions = dimensions, ...)), crs = st_crs(x))
 		} else {
 			if (longlat)
 				message_longlat(paste0("st_", op))
@@ -896,7 +912,7 @@ geos_op2_geom = function(op, x, y, ..., by_element = FALSE, model = "semi-open",
 		} else {
 			if (longlat)
 				message_longlat(paste0("st_", op))
-			st_sfc(CPL_geos_op2(op, x, y, dimension), crs = st_crs(x))
+			st_sfc(CPL_geos_op2(op, x, y, get_dimension(dimensions)), crs = st_crs(x))
 		}
 	}
 }
@@ -959,26 +975,18 @@ st_intersection.sfg = function(x, y, ...)
 	get_first_sfg(geos_op2_geom("intersection", x, y, ...))
 
 #' @name geos_binary_ops
+#' @param dimensions character; one or more of `point`, `polyline` or `polygon` (by default, all three); selecting constrains
+#' the geometries returned by _binary_ `st_intersection()`
 #' @export
 #' @details When called with missing \code{y}, the \code{sfc} method for \code{st_intersection} returns all non-empty intersections of the geometries of \code{x}; an attribute \code{idx} contains a list-column with the indexes of contributing geometries.
-st_intersection.sfc = function(x, y, ...) {
+st_intersection.sfc = function(x, y, dimensions = c("point", "polyline", "polygon"), ...) {
 	if (missing(y)) {
 		if (isTRUE(st_is_longlat(x)))
 			message_longlat("st_intersection")
 		ret = CPL_nary_intersection(x)
 		structure(st_sfc(ret), idx = attr(ret, "idx"))
-	} else {
-		dots = list(...)
-		dimension = if (!is.null(dots$dimensions) && dots$dimensions == "polygon")
-				2L
-			else if (!is.null(dots$dimensions) && dots$dimensions %in% c("line", "lines", "polyline"))
-				1L
-			else if (!is.null(dots$dimensions) && dots$dimensions %in% c("point", "points"))
-				0L
-			else
-				-1L
-		geos_op2_geom("intersection", x, y, ..., dimension = dimension)
-	}
+	} else
+		geos_op2_geom("intersection", x, y, dimensions = dimensions, ...)
 }
 
 #' @name geos_binary_ops

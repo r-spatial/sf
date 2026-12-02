@@ -121,7 +121,7 @@ Encoding: UTF-8
 Config/testthat/edition: 2
 Config/needs/coverage: XML
 Config/roxygen2/markdown: TRUE
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 SystemRequirements: GDAL (>= 2.0.1), GEOS (>= 3.4.0),
     PROJ (>= 6.0.0), sqlite3
 Collate: 
