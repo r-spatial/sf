@@ -2,6 +2,8 @@
 
 ## version 1.1-4
 
+CRAN release: 2026-12-03
+
 - Keep geometries when a neighboring collection is empty;
   [\#2639](https://github.com/r-spatial/sf/issues/2639)
 

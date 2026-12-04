@@ -254,7 +254,7 @@ if (require(spatstat.linnet)) {
 #> spatstat.explore 3.8-5
 #> Loading required package: spatstat.model
 #> Loading required package: rpart
-#> spatstat.model 3.7-2
+#> spatstat.model 3.7-3
 #> spatstat.linnet 3.5-4
 
 ```
