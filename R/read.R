@@ -83,8 +83,10 @@ set_utf8 = function(x) {
 #' description and examples.
 #' With GDAL 3.7 or later, a ZIP archive containing a GeoPackage can also
 #' be read directly when the archive name ends in \code{.gpkg.zip}, e.g.
-#' \code{st_read("data.gpkg.zip")}. To specify a member of the archive
-#' explicitly, use \code{st_read("/vsizip/path/to/data.gpkg.zip/data.gpkg")}.
+#' \code{st_read("data.gpkg.zip")}.
+#' The \code{/vsizip/} form can specify a member of a regular \code{.zip}
+#' archive without requiring this direct-read support, e.g.
+#' \code{st_read("/vsizip/path/to/data.zip/data.gpkg")}.
 #'
 #' For \code{query} with a character \code{dsn} the query text is handed to
 #' 'ExecuteSQL' on the GDAL/OGR data set and will result in the creation of a
