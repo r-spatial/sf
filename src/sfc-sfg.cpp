@@ -108,7 +108,7 @@ LogicalVector sfc_is_empty(List sfc) {
 			if (TYPEOF(item) == REALSXP) {
 				for (int j = 0; j < item_len; j++) {
 					double val = REAL(item)[j];
-					if (!ISNA(val) && !ISNAN(val)) {
+					if (R_FINITE(val)) {
 						is_empty = false;
 						break;
 					}
