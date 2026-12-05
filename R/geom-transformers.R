@@ -946,9 +946,11 @@ get_first_sfg = function(x) {
 #'
 #' For polygons with disjoint interiors and a shared boundary, a closed
 #' s2 intersection can trace that boundary in both directions, so
-#' \code{\link{st_length}} can count the boundary twice. Use
-#' \code{model = "closed", edge_type = "undirected"} in
-#' \code{st_intersection} to measure the shared boundary once.
+#' \code{\link{st_length}} can count the boundary twice. In the binary call
+#' \code{st_intersection(x, y, ...)}, pass
+#' \code{model = "closed", edge_type = "undirected"} to measure the boundary
+#' once. Keep the default edge type for overlapping polygon interiors,
+#' because undirected edges can turn a polygon intersection into a line.
 #' @examples
 #' set.seed(131)
 #' library(sf)
