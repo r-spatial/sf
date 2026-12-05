@@ -108,11 +108,14 @@ rowwise.sf <- function(x, ...) {
 #'  nc2 <- nc |> mutate(area10 = AREA/10)
 #' }
 mutate.sf <- function(.data, ..., .dots) {
-	#st_as_sf(NextMethod(), sf_column_name = attr(.data, "sf_column"))
 	agr = st_agr(.data)
 	sf_column_name = attr(.data, "sf_column")
+	geom = st_geometry(.data)
 	class(.data) <- setdiff(class(.data), "sf")
-	.re_sf(NextMethod(), sf_column_name = sf_column_name, agr)
+	out = NextMethod()
+	if (! sf_column_name %in% names(out))
+		out[[sf_column_name]] = geom
+	.re_sf(out, sf_column_name = sf_column_name, agr)
 }
 
 
