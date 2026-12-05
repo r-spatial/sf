@@ -3744,7 +3744,7 @@ printf "%s\n" "$as_me: using proj.h." >&6;}
 else
   if test "${PROJH}" = no ; then
     PROJH=yes
-    CPPFLAGS="${INCPPFLAGS} ${PKG_CPPFLAGS} ${PROJ_CPPFLAGS}"
+    CPPFLAGS="${INCPPFLAGS} ${PROJ_CPPFLAGS} ${PKG_CPPFLAGS}"
            for ac_header in proj.h
 do :
   ac_fn_c_check_header_compile "$LINENO" "proj.h" "ac_cv_header_proj_h" "$ac_includes_default"
@@ -3767,7 +3767,7 @@ done
   fi
 fi
 
-CPPFLAGS="${INCPPFLAGS} ${PKG_CPPFLAGS} ${PROJ_CPPFLAGS}"
+CPPFLAGS="${INCPPFLAGS} ${PROJ_CPPFLAGS} ${PKG_CPPFLAGS}"
 
 # dnl ditto for a library path
 
@@ -3839,7 +3839,9 @@ _EOCONF
 
 #AC_MSG_NOTICE([PKG_LIBS: ${PKG_LIBS}])
 
-${CC} ${CFLAGS} -o proj_conf_test proj_conf_test.c ${PROJ_LIBS}
+if ! ${CC} ${CFLAGS} ${CPPFLAGS} -o proj_conf_test proj_conf_test.c ${PROJ_LIBS}; then
+  as_fn_error $? "unable to compile the PROJ version probe" "$LINENO" 5
+fi
 
 proj_version=`./proj_conf_test`
 

@@ -359,7 +359,7 @@ if test "${proj_config_ok}" = yes; then
 else
   if test "${PROJH}" = no ; then
     PROJH=yes
-    CPPFLAGS="${INCPPFLAGS} ${PKG_CPPFLAGS} ${PROJ_CPPFLAGS}"
+    CPPFLAGS="${INCPPFLAGS} ${PROJ_CPPFLAGS} ${PKG_CPPFLAGS}"
     AC_CHECK_HEADERS(proj.h,,PROJH=no)
     if test "${PROJH}" = yes; then
       PROJ6="yes"
@@ -370,7 +370,7 @@ else
   fi
 fi
 
-CPPFLAGS="${INCPPFLAGS} ${PKG_CPPFLAGS} ${PROJ_CPPFLAGS}"
+CPPFLAGS="${INCPPFLAGS} ${PROJ_CPPFLAGS} ${PKG_CPPFLAGS}"
 
 # dnl ditto for a library path
 AC_ARG_WITH([proj-lib],
@@ -432,7 +432,9 @@ _EOCONF]
 
 #AC_MSG_NOTICE([PKG_LIBS: ${PKG_LIBS}])
 
-${CC} ${CFLAGS} -o proj_conf_test proj_conf_test.c ${PROJ_LIBS}
+if ! ${CC} ${CFLAGS} ${CPPFLAGS} -o proj_conf_test proj_conf_test.c ${PROJ_LIBS}; then
+  AC_MSG_ERROR([unable to compile the PROJ version probe])
+fi
 
 proj_version=`./proj_conf_test`
 
