@@ -81,6 +81,10 @@ set_utf8 = function(x) {
 #' that also supports .gz, curl, and other operations, including chaining; see
 #' \url{https://gdal.org/en/latest/user/virtual_file_systems.html} for a complete
 #' description and examples.
+#' With GDAL 3.7 or later, a ZIP archive containing a GeoPackage can also
+#' be read directly when the archive name ends in \code{.gpkg.zip}, e.g.
+#' \code{st_read("data.gpkg.zip")}. To specify a member of the archive
+#' explicitly, use \code{st_read("/vsizip/path/to/data.gpkg.zip/data.gpkg")}.
 #'
 #' For \code{query} with a character \code{dsn} the query text is handed to
 #' 'ExecuteSQL' on the GDAL/OGR data set and will result in the creation of a
