@@ -311,9 +311,10 @@ The functions \code{count} and \code{tally} drop all geometries.
 For counting geometries use \code{summarise(.data, n = n(), .by = "geometry")}.
 
 With no keys specified, \code{distinct} compares all attributes and geometries. Geometry comparisons use \link{st_equals} by default.
-When only attribute names are given as keys, geometry equality is not
-evaluated, and \code{.keep_all = TRUE} retains the original geometry of the
-first row for each distinct key.
+When the keys are all attributes, geometry equality is not evaluated.
+\code{.keep_all = TRUE} retains the original geometry of the first row for
+each distinct key. Otherwise, if the geometry column is dropped, the
+result is a data frame without class \code{sf}.
 
 \code{nest} assumes that a simple feature geometry list-column was among the columns that were nested.
 }
