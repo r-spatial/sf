@@ -359,6 +359,7 @@ if test "${proj_config_ok}" = yes; then
 else
   if test "${PROJH}" = no ; then
     PROJH=yes
+    CPPFLAGS="${INCPPFLAGS} ${PKG_CPPFLAGS} ${PROJ_CPPFLAGS}"
     AC_CHECK_HEADERS(proj.h,,PROJH=no)
     if test "${PROJH}" = yes; then
       PROJ6="yes"

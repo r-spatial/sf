@@ -3744,6 +3744,7 @@ printf "%s\n" "$as_me: using proj.h." >&6;}
 else
   if test "${PROJH}" = no ; then
     PROJH=yes
+    CPPFLAGS="${INCPPFLAGS} ${PKG_CPPFLAGS} ${PROJ_CPPFLAGS}"
            for ac_header in proj.h
 do :
   ac_fn_c_check_header_compile "$LINENO" "proj.h" "ac_cv_header_proj_h" "$ac_includes_default"
