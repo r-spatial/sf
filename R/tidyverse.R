@@ -373,31 +373,43 @@ count.sf <- function(x, ..., wt = NULL, sort = FALSE, name = "n", .drop_geometry
 #' if (require(dplyr, quietly = TRUE)) {
 #'  nc[c(1:100, 1:10), ] |> distinct() |> nrow()
 #' }
-#' @details \code{distinct} gives distinct records for which all attributes and geometries are distinct; \link{st_equals} is used to find out which geometries are distinct.
+#' @details With no keys specified, \code{distinct} compares all attributes and geometries. Geometry comparisons use \link{st_equals} by default.
+#' When only attribute names are given as keys, geometry equality is not
+#' evaluated, and \code{.keep_all = TRUE} retains the original geometry of the
+#' first row for each distinct key.
 distinct.sf <- function(.data, ..., .keep_all = FALSE, exact = FALSE, par = 0.) {
-	sf_column = attr(.data, "sf_column")
-	geom = st_geometry(.data)
-	eq = if (exact)
-			sapply(st_equals_exact(.data, par = par), head, n = 1)
-		else 
-			sapply(st_equals(.data), head, n = 1)
-	if (is.list(eq) && length(eq) == 0) # empty list: geometry was empty set
-		eq = integer(0)
-	empties = which(lengths(eq) == 0)
-	eq[ empties ] = empties[1] # first empty record
-	.data[[ sf_column ]] = unlist(eq)
-	class(.data) = setdiff(class(.data), "sf")
-
 	if (!requireNamespace("dplyr", quietly = TRUE))
 		stop("dplyr required: install that first") # nocov
 	if (!requireNamespace("rlang", quietly = TRUE))
 		stop("rlang required: install first?")
 
-	.data = dplyr::distinct(.data, ..., .keep_all = .keep_all)
+	sf_column = attr(.data, "sf_column")
+	keys = rlang::enquos(...)
+	compare_geometry = TRUE
+	if (length(keys) && all(vapply(keys, rlang::quo_is_symbol, logical(1)))) {
+		columns = vapply(keys, rlang::as_label, character(1))
+		compare_geometry = sf_column %in% c(columns, names(keys), dplyr::group_vars(.data))
+	}
+	if (compare_geometry) {
+		geom = st_geometry(.data)
+		eq = if (exact)
+				sapply(st_equals_exact(.data, par = par), head, n = 1)
+			else
+				sapply(st_equals(.data), head, n = 1)
+		if (is.list(eq) && length(eq) == 0) # empty list: geometry was empty set
+			eq = integer(0)
+		empties = which(lengths(eq) == 0)
+		eq[ empties ] = empties[1] # first empty record
+		.data[[ sf_column ]] = unlist(eq)
+	}
+
+	class(.data) = setdiff(class(.data), "sf")
+	.data = dplyr::distinct(.data, !!!keys, .keep_all = .keep_all)
 	if (is.null(.data[[ sf_column ]]))
 		.data
 	else {
-		.data[[ sf_column ]] = geom[ .data[[ sf_column ]] ]
+		if (compare_geometry)
+			.data[[ sf_column ]] = geom[ .data[[ sf_column ]] ]
 		st_as_sf(.data, sf_column_name = sf_column)
 	}
 }
