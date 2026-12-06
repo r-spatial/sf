@@ -263,3 +263,23 @@ test_that("binary operations on empty sfg objects return NA", {
   x = st_point() == st_linestring()
   expect_equal(x, NA)
 })
+
+
+test_that("binary union of sf objects retains rows from a nonempty operand", {
+  x = st_sf(x = 1L, geom = st_sfc(st_point(c(1, 2)), crs = 3857), agr = "constant")
+  y = st_sf(y = 2L, geom = st_sfc(st_point(c(3, 4)), crs = 3857), agr = "constant")
+  left = st_union(x, y[0, ])
+  right = st_union(x[0, ], y)
+  both = st_union(x[0, ], y[0, ])
+  expect_identical(st_geometry(left), st_geometry(x))
+  expect_identical(st_geometry(right), st_geometry(y))
+  expect_identical(left$x, 1L)
+  expect_identical(left$y, NA_integer_)
+  expect_identical(right$x, NA_integer_)
+  expect_identical(right$y, 2L)
+  expect_equal(nrow(both), 0L)
+  expect_equal(st_crs(both), st_crs(x))
+  geom_only = st_as_sf(st_geometry(x))
+  geom_only_out = st_union(geom_only, st_geometry(y)[0])
+  expect_identical(st_geometry(geom_only_out), st_geometry(x))
+})

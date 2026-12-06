@@ -1188,8 +1188,17 @@ st_union.sf = function(x, y, ..., by_feature = FALSE, is_coverage = FALSE) {
 		if (by_feature) {
 			df = cbind(st_drop_geometry(x), st_drop_geometry(y))
 			st_set_geometry(df, st_union(st_geometry(x), st_geometry(y), is_coverage = is_coverage))
-		} else
-			geos_op2_df(x, y, geos_op2_geom("union", x, y, ...))
+		} else {
+			geom = geos_op2_geom("union", x, y, ...)
+			if (is.null(attr(geom, "idx")) && (nrow(x) == 0L || length(st_geometry(y)) == 0L)) {
+				# GEOS returns the other operand directly when one is empty.
+				missing_idx = rep(NA_integer_, length(geom))
+				i = if (nrow(x)) seq_along(geom) else missing_idx
+				j = if (length(st_geometry(y))) seq_along(geom) else missing_idx
+				attr(geom, "idx") = cbind(i, j)
+			}
+			geos_op2_df(x, y, geom)
+		}
 	}
 }
 
