@@ -147,6 +147,12 @@ with \code{/vsizip/}. This is part of the GDAL Virtual File Systems interface
 that also supports .gz, curl, and other operations, including chaining; see
 \url{https://gdal.org/en/latest/user/virtual_file_systems.html} for a complete
 description and examples.
+With GDAL 3.7 or later, a ZIP archive containing a GeoPackage can also
+be read directly when the archive name ends in \code{.gpkg.zip}, e.g.
+\code{st_read("data.gpkg.zip")}.
+The \code{/vsizip/} form can specify a member of a regular \code{.zip}
+archive without requiring this direct-read support, e.g.
+\code{st_read("/vsizip/path/to/data.zip/data.gpkg")}.
 
 For \code{query} with a character \code{dsn} the query text is handed to
 'ExecuteSQL' on the GDAL/OGR data set and will result in the creation of a
