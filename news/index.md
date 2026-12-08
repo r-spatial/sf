@@ -2,6 +2,10 @@
 
 ## version 1.1-5
 
+- consider `POINT(Inf Inf)` more consistently as `POINT EMPTY`;
+  [\#2644](https://github.com/r-spatial/sf/issues/2644)
+  [\#2646](https://github.com/r-spatial/sf/issues/2646)
+
 - [`st_interpolate_aw()`](https://r-spatial.github.io/sf/reference/interpolate_aw.md)
   involving raster (stars) objects use sparse matrices for overlap
   franctions; [\#2645](https://github.com/r-spatial/sf/issues/2645)
