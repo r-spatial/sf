@@ -279,8 +279,8 @@ st_interpolate_aw.stars = function(x, to, extensive, ...) {
 	weigh = function(a, w, extensive) {
 		d = dim(a)
 		dim(a) = c(prod(d[1:2]), prod(d[-(1:2)]))
-		ret = structure(as.matrix(Matrix::t(w) %*% a), dim = c(ncol(w), ifelse(length(d) <= 2, 1, d[-(1:2)])))
-		cs = Matrix::colSums(w)
+		ret = structure(as.matrix(w %*% a), dim = c(nrow(w), ifelse(length(d) <= 2, 1, d[-(1:2)])))
+		cs = Matrix::rowSums(w)
 		ret[cs == 0.,] = NA
 		if (! extensive)
 			ret = ret / cs
@@ -290,7 +290,7 @@ st_interpolate_aw.stars = function(x, to, extensive, ...) {
 	if (inherits(to, "stars") && stars::st_raster_type(to) %in% c("regular", "rectilinear") && 
 			stars::st_raster_type(x) %in% c("regular", "rectilinear")) {
 		w = intersection_fractions(x, to)
-		ret = lapply(x, weigh, w, extensive)
+		ret = lapply(x, weigh, Matrix::t(w), extensive)
 		ret = lapply(ret, structure, dim = dim(to))
 		stars::st_as_stars(ret, dimensions = stars::st_dimensions(to))
 	} else if (stars::st_raster_type(x) == "regular" && 
@@ -310,7 +310,7 @@ st_interpolate_aw.stars = function(x, to, extensive, ...) {
 			stop("only implemented for negative N-S cellsize")
 		w = sparse_from_list(CPL_grid_intersection_fractions(c(st_bbox(x), dim(x)[1:2]), st_geometry(to)),
 				dims = c(length(st_geometry(to)), prod(dim(x)[1:2])))
-		ret = lapply(x, weigh, Matrix::t(w), extensive)
+		ret = lapply(x, weigh, w, extensive)
 		if (length(dim(x)) == 2) { # return sf object
 			sf = st_sf(a = as.vector(ret), geom = st_geometry(to))
 			names(sf)[1] = names(x)[1]
