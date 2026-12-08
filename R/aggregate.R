@@ -359,10 +359,8 @@ interpolate_aw_sf_stars = function(x, to, extensive, ..., keep_NA = keep_NA, na.
 	x = as.matrix(st_set_geometry(x, NULL)) # n_geoms x n_attributes
 	rs = Matrix::colSums(w)
 	ret = if (extensive) {
-		cellsize = as.vector(st_area(to)[[1]])
-		if (inherits(cellsize, "units"))
-			cellsize = units::drop_units(cellsize)
-		rhs = (x / units::drop_units(st_area(g))) * cellsize # n_cells x n_attributes
+		cellsize = as.vector(st_area(to)[[1]])[1] # FIXME: verify the [1]
+		rhs = (x / as.vector(st_area(g))) * cellsize # n_cells x n_attributes
 		Matrix::t(w) %*% rhs
 	} else
 		Matrix::t(w) %*% x # n_cells x n_attributes
