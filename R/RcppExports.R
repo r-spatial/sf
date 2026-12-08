@@ -285,6 +285,10 @@ CPL_grid_intersection_fractions <- function(p, geoms) {
     .Call(`_sf_CPL_grid_intersection_fractions`, p, geoms)
 }
 
+CPL_intersection_fractions <- function(xa, xb, ya, yb, eps = 1e-9) {
+    .Call(`_sf_CPL_intersection_fractions`, xa, xb, ya, yb, eps)
+}
+
 CPL_hex_to_raw <- function(cx) {
     .Call(`_sf_CPL_hex_to_raw`, cx)
 }
