@@ -1617,13 +1617,15 @@ Rcpp::List CPL_line_interpolate(Rcpp::List lines, Rcpp::NumericVector dists, boo
 }
 
 // [[Rcpp::export(rng=false)]]
-Rcpp::NumericVector CPL_grid_intersection_fractions(Rcpp::NumericVector p, Rcpp::List geoms) {
+Rcpp::List CPL_grid_intersection_fractions(Rcpp::NumericVector p, Rcpp::List geoms) {
 	GEOSContextScope hGEOSCtxt;
-	int dim = 2;
 	unsigned int ncell = p[4] * p[5];
-	std::vector<GeomPtr> g = geometries_from_sfc(hGEOSCtxt, geoms, &dim);
 	std::vector<float> buf(ncell); // nx * ny
-	Rcpp::NumericVector ret(ncell * g.size());
+	int dim = 2;
+	std::vector<GeomPtr> g = geometries_from_sfc(hGEOSCtxt, geoms, &dim);
+	Rcpp::IntegerVector row;
+	Rcpp::IntegerVector col;
+	Rcpp::NumericVector val;
 	for (int i = 0; i < (int) g.size(); i++) {
 		for (unsigned int j = 0; j < ncell; j++)
 			buf[j] = 0.0; // initialize, needed for i > 0!
@@ -1633,10 +1635,59 @@ Rcpp::NumericVector CPL_grid_intersection_fractions(Rcpp::NumericVector p, Rcpp:
 			Rcpp::stop("GEOS >= 3.14.0 required");
 #endif
 		for (unsigned int j = 0; j < ncell; j++)
-			ret[i * ncell + j] = (double) buf[j];
+			// ret[i * ncell + j] = (double) buf[j];
+			if (buf[j] > 0.0) {
+				row.push_back(i);
+				col.push_back(j);
+				val.push_back((double) buf[j]);
+			}
 	}
-	Rcpp::IntegerVector d(2);
-	d[0] = ncell; d[1] = g.size();
-	ret.attr("dim") = d;
-	return ret;
+	Rcpp::List ReturnList = Rcpp::List::create(
+		Rcpp::_["row"] = row,
+		Rcpp::_["col"] = col,
+		Rcpp::_["val"] = val);
+	return ReturnList;
+}
+
+// [[Rcpp::export(rng=false)]]
+Rcpp::List CPL_intersection_fractions(Rcpp::NumericMatrix xa, Rcpp::NumericMatrix xb, 
+		Rcpp::NumericMatrix ya, Rcpp::NumericMatrix yb, double eps = 1e-9) {
+	// move to stars.cpp?
+	Rcpp::IntegerVector row;
+	Rcpp::IntegerVector col;
+	Rcpp::NumericVector val;
+	for (int i = 0; i < xa.nrow(); i++) {
+		Rcpp::checkUserInterrupt();
+		for (int j = 0; j < xb.nrow(); j++) {
+			if (xa(i,0) < xb(j,1) && xa(i,1) > xb(j,0)) { /* x overlaps: */
+				double ovx = std::min(xa(i,1), xb(j,1)) - std::max(xa(i,0), xb(j,0));
+				double dx = xa(i,1) - xa(i,0);
+				for (int k = 0; k < ya.nrow(); k++) {
+					for (int l = 0; l < yb.nrow(); l++) {
+						if (ya(k,0) < yb(l,1) && ya(k,1) > yb(l,0)) { /* ... and y overlaps: */
+							double ov = ovx * (std::min(ya(k,1), yb(l,1)) - std::max(ya(k,0), yb(l,0)));
+							double dy = ya(k,1) - ya(k,0);
+							if (ov > eps) {
+								row.push_back(k * xa.nrow() + i);
+								col.push_back(l * xb.nrow() + j);
+								val.push_back(ov / (dx * dy));
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+/*
+  # i = rep(seq_len(nrow(a)), nrow(b))
+  # j = rep(seq_len(nrow(b)), each = nrow(a))
+  # ovx = ifelse(a[i,1] > b[j,2] | a[i,2] < b[j,1], 0, pmin(a[i,2], b[j,2])- pmax(a[i,1],b[j,1]))
+  # ovy = ifelse(a[i,3] > b[j,4] | a[i,4] < b[j,3], 0, pmin(a[i,4], b[j,4])- pmax(a[i,3],b[j,3]))
+  # matrix(ovx * ovy, nrow(a), nrow(b)) / abs(da[[1]]$delta * da[[2]]$delta) # / cellsize(st_a)
+*/
+	Rcpp::List ReturnList = Rcpp::List::create(
+		Rcpp::_["row"] = row,
+		Rcpp::_["col"] = col,
+		Rcpp::_["val"] = val);
+	return ReturnList;
 }

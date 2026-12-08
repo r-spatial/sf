@@ -231,7 +231,7 @@ st_interpolate_aw.sf = function(x, to, extensive, ..., keep_NA = FALSE, na.rm = 
 }
 
 # compute the intersection fraction (of a) of pairs of stars raster cells
-intersection_fraction = function(st_a, st_b) {
+intersection_fraction_brute_force = function(st_a, st_b) {
   ord = function(d) {
     xo = if (d[[1]]$delta < 0) c(3,1) else c(1,3) # x-order small-large
     yo = if (d[[2]]$delta < 0) c(4,2) else c(2,4) # y-order small-large
@@ -246,6 +246,28 @@ intersection_fraction = function(st_a, st_b) {
   matrix(ovx * ovy, nrow(a), nrow(b)) / abs(da[[1]]$delta * da[[2]]$delta) # / cellsize(st_a)
 }
 
+sparse_from_list = function(l, ...) {
+	if (! requireNamespace("Matrix", quietly = TRUE))
+		stop("package stars required, please install it first")
+	Matrix::sparseMatrix(l$row, l$col, x = l$val, index1 = FALSE, ...)
+}
+
+# compute the intersection fraction (of a) of pairs of stars raster cells
+intersection_fractions = function(st_a, st_b) {
+  da = stars::st_dimensions(st_normalize(st_a))[1:2]
+  db = stars::st_dimensions(st_normalize(st_b))[1:2]
+  e_a = stars::expand_dimensions(da, center = FALSE)
+  e_amax = stars::expand_dimensions(da, max = TRUE)
+  e_b = stars::expand_dimensions(db, center = FALSE)
+  e_bmax = stars::expand_dimensions(db, max = TRUE)
+  xa = if (isTRUE(da[[1]]$delta > 0)) { cbind(e_a[[1]], e_amax[[1]]) } else { cbind(e_amax[[1]], e_a[[1]]) }
+  ya = if (isTRUE(da[[2]]$delta > 0)) { cbind(e_a[[2]], e_amax[[2]]) } else { cbind(e_amax[[2]], e_a[[2]]) }
+  xb = if (isTRUE(db[[1]]$delta > 0)) { cbind(e_b[[1]], e_bmax[[1]]) } else { cbind(e_bmax[[1]], e_b[[1]]) }
+  yb = if (isTRUE(db[[2]]$delta > 0)) { cbind(e_b[[2]], e_bmax[[2]]) } else { cbind(e_bmax[[2]], e_b[[2]]) }
+  sparse_from_list(CPL_intersection_fractions(xa, xb, ya, yb),
+				   dims = c(prod(dim(da)), prod(dim(db))))
+}
+
 #' @name interpolate_aw
 #' @export
 st_interpolate_aw.stars = function(x, to, extensive, ...) {
@@ -257,8 +279,8 @@ st_interpolate_aw.stars = function(x, to, extensive, ...) {
 	weigh = function(a, w, extensive) {
 		d = dim(a)
 		dim(a) = c(prod(d[1:2]), prod(d[-(1:2)]))
-		ret = structure(t(w) %*% a, dim = c(ncol(w), ifelse(length(d) <= 2, 1, d[-(1:2)])))
-		cs = colSums(w)
+		ret = structure(as.matrix(Matrix::t(w) %*% a), dim = c(ncol(w), ifelse(length(d) <= 2, 1, d[-(1:2)])))
+		cs = Matrix::colSums(w)
 		ret[cs == 0.,] = NA
 		if (! extensive)
 			ret = ret / cs
@@ -267,7 +289,7 @@ st_interpolate_aw.stars = function(x, to, extensive, ...) {
 
 	if (inherits(to, "stars") && stars::st_raster_type(to) %in% c("regular", "rectilinear") && 
 			stars::st_raster_type(x) %in% c("regular", "rectilinear")) {
-		w = intersection_fraction(x, to)
+		w = intersection_fractions(x, to)
 		ret = lapply(x, weigh, w, extensive)
 		ret = lapply(ret, structure, dim = dim(to))
 		stars::st_as_stars(ret, dimensions = stars::st_dimensions(to))
@@ -286,8 +308,9 @@ st_interpolate_aw.stars = function(x, to, extensive, ...) {
 		}
 		if (stars::st_dimensions(x)[[2]]$delta > 0)
 			stop("only implemented for negative N-S cellsize")
-		w = CPL_grid_intersection_fractions(c(st_bbox(x), dim(x)[1:2]), st_geometry(to))
-		ret = lapply(x, weigh, w, extensive)
+		w = sparse_from_list(CPL_grid_intersection_fractions(c(st_bbox(x), dim(x)[1:2]), st_geometry(to)),
+				dims = c(length(st_geometry(to)), prod(dim(x)[1:2])))
+		ret = lapply(x, weigh, Matrix::t(w), extensive)
 		if (length(dim(x)) == 2) { # return sf object
 			sf = st_sf(a = as.vector(ret), geom = st_geometry(to))
 			names(sf)[1] = names(x)[1]
@@ -330,18 +353,19 @@ interpolate_aw_sf_stars = function(x, to, extensive, ..., keep_NA = keep_NA, na.
 		stop("raster dimensions of to need to be at position 1 and 2; use aperm to rearrange")
 	if (stars::st_dimensions(to)[[2]]$delta > 0)
 		stop("only implemented for negative N-S cellsize")
-	w = CPL_grid_intersection_fractions(c(st_bbox(to), dim(to)), st_geometry(x)) # n_cells x n_geoms
+	w = sparse_from_list(CPL_grid_intersection_fractions(c(st_bbox(to), dim(to)), st_geometry(x)), # n_cells x n_geoms
+				dims = c(length(st_geometry(x)), prod(dim(to)[1:2])))
 	g = st_geometry(x)
 	x = as.matrix(st_set_geometry(x, NULL)) # n_geoms x n_attributes
-	rs = rowSums(w)
+	rs = Matrix::colSums(w)
 	ret = if (extensive) {
-		cellsize = as.vector(st_area(to)[[1]])
-		if (inherits(cellsize, "units"))
-			cellsize = units::drop_units(cellsize)
-		w %*% (x / st_area(g)) * cellsize # n_cells x n_attributes
+		cellsize = as.vector(st_area(to)[[1]])[1] # FIXME: verify the [1]
+		rhs = (x / as.vector(st_area(g))) * cellsize # n_cells x n_attributes
+		Matrix::t(w) %*% rhs
 	} else
-		w %*% x # n_cells x n_attributes
-	dim(ret) = c(nrow(w), ncol(x)) # needed for the case of ncol(x) == 1
+		Matrix::t(w) %*% x # n_cells x n_attributes
+	ret = as.matrix(ret)
+	dim(ret) = c(ncol(w), ncol(x)) # needed for the case of ncol(x) == 1
 	ret[rs == 0.0, ] = NA
 	if (!extensive)
 		ret = ret / rs

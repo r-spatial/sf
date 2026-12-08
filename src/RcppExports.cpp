@@ -899,13 +899,27 @@ BEGIN_RCPP
 END_RCPP
 }
 // CPL_grid_intersection_fractions
-Rcpp::NumericVector CPL_grid_intersection_fractions(Rcpp::NumericVector p, Rcpp::List geoms);
+Rcpp::List CPL_grid_intersection_fractions(Rcpp::NumericVector p, Rcpp::List geoms);
 RcppExport SEXP _sf_CPL_grid_intersection_fractions(SEXP pSEXP, SEXP geomsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< Rcpp::NumericVector >::type p(pSEXP);
     Rcpp::traits::input_parameter< Rcpp::List >::type geoms(geomsSEXP);
     rcpp_result_gen = Rcpp::wrap(CPL_grid_intersection_fractions(p, geoms));
+    return rcpp_result_gen;
+END_RCPP
+}
+// CPL_intersection_fractions
+Rcpp::List CPL_intersection_fractions(Rcpp::NumericMatrix xa, Rcpp::NumericMatrix xb, Rcpp::NumericMatrix ya, Rcpp::NumericMatrix yb, double eps);
+RcppExport SEXP _sf_CPL_intersection_fractions(SEXP xaSEXP, SEXP xbSEXP, SEXP yaSEXP, SEXP ybSEXP, SEXP epsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type xa(xaSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type xb(xbSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type ya(yaSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type yb(ybSEXP);
+    Rcpp::traits::input_parameter< double >::type eps(epsSEXP);
+    rcpp_result_gen = Rcpp::wrap(CPL_intersection_fractions(xa, xb, ya, yb, eps));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -1510,6 +1524,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_sf_CPL_line_project", (DL_FUNC) &_sf_CPL_line_project, 3},
     {"_sf_CPL_line_interpolate", (DL_FUNC) &_sf_CPL_line_interpolate, 3},
     {"_sf_CPL_grid_intersection_fractions", (DL_FUNC) &_sf_CPL_grid_intersection_fractions, 2},
+    {"_sf_CPL_intersection_fractions", (DL_FUNC) &_sf_CPL_intersection_fractions, 5},
     {"_sf_CPL_hex_to_raw", (DL_FUNC) &_sf_CPL_hex_to_raw, 1},
     {"_sf_CPL_raw_to_hex", (DL_FUNC) &_sf_CPL_raw_to_hex, 1},
     {"_sf_CPL_read_mdim", (DL_FUNC) &_sf_CPL_read_mdim, 8},
