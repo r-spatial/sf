@@ -1,3 +1,7 @@
+# version 1.1-5
+
+* `st_interpolate_aw()` involving raster (stars) objects use sparse matrices for overlap franctions; #2645
+
 # version 1.1-4
 
 * Keep geometries when a neighboring collection is empty; #2639
