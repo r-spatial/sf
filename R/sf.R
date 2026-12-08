@@ -281,7 +281,7 @@ st_sf = function(..., agr = NA_agr_, row.names,
 
 	df = if (inherits(x, c("tbl_df", "tbl"))) # no worries:
 			x
-		else if (length(x) == 1) # ONLY one sfc
+		else if (length(all_sfc_columns) == length(x)) # all columns are geometry
 			data.frame(row.names = row.names)
 		else if (!sfc_last && inherits(x, "data.frame"))
 			x
