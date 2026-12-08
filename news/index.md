@@ -1,5 +1,11 @@
 # Changelog
 
+## version 1.1-5
+
+- [`st_interpolate_aw()`](https://r-spatial.github.io/sf/reference/interpolate_aw.md)
+  involving raster (stars) objects use sparse matrices for overlap
+  franctions; [\#2645](https://github.com/r-spatial/sf/issues/2645)
+
 ## version 1.1-4
 
 CRAN release: 2026-12-03
