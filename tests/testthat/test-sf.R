@@ -104,3 +104,21 @@ test_that("duplicated work",{
 	expect_identical(duplicated(sf), c(FALSE,TRUE,FALSE,TRUE))
 	expect_s3_class(unique(sf), "sf")
 })
+
+test_that("st_as_sf converts data.table inputs without changing the input", {
+	skip_if_not_installed("data.table")
+	wkt = data.table::data.table(geometry = c("POINT (1 2)", "POINT (3 4)"),
+		group = c("a", "b"))
+	coords = data.table::data.table(x = c(1, 3), y = c(2, 4), group = c("a", "b"))
+	sfc = data.table::data.table(group = c("a", "b"),
+		geometry = st_sfc(st_point(c(1, 2)), st_point(c(3, 4))))
+	for (result in list(st_as_sf(wkt, wkt = "geometry"),
+			st_as_sf(coords, coords = c("x", "y")), st_as_sf(sfc))) {
+		expect_s3_class(result, "sf")
+		expect_false(inherits(result, "data.table"))
+		expect_equal(st_as_text(st_geometry(result)), wkt$geometry)
+		expect_equal(vapply(split(result, result$group), nrow, integer(1)), c(a = 1L, b = 1L))
+	}
+	expect_named(coords, c("x", "y", "group"))
+	expect_named(sfc, c("group", "geometry"))
+})
