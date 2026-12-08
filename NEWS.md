@@ -1,5 +1,7 @@
 # version 1.1-5
 
+* consider `POINT(Inf Inf)` more consistently as `POINT EMPTY`; #2644 #2646
+
 * `st_interpolate_aw()` involving raster (stars) objects use sparse matrices for overlap franctions; #2645
 
 # version 1.1-4
