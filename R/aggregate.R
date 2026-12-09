@@ -280,10 +280,10 @@ st_interpolate_aw.stars = function(x, to, extensive, ...) {
 		d = dim(a)
 		dim(a) = c(prod(d[1:2]), prod(d[-(1:2)]))
 		ret = structure(as.matrix(w %*% a), dim = c(nrow(w), ifelse(length(d) <= 2, 1, d[-(1:2)])))
-		cs = Matrix::rowSums(w)
-		ret[cs == 0.,] = NA
+		rs = Matrix::rowSums(w)
+		ret[rs == 0.,] = NA
 		if (! extensive)
-			ret = ret / cs
+			ret = ret / rs
 		ret
 	}
 
@@ -357,7 +357,7 @@ interpolate_aw_sf_stars = function(x, to, extensive, ..., keep_NA = keep_NA, na.
 				dims = c(length(st_geometry(x)), prod(dim(to)[1:2])))
 	g = st_geometry(x)
 	x = as.matrix(st_set_geometry(x, NULL)) # n_geoms x n_attributes
-	rs = Matrix::colSums(w)
+	cs = Matrix::colSums(w)
 	ret = if (extensive) {
 		cellsize = as.vector(st_area(to)[[1]])[1] # FIXME: verify the [1]
 		rhs = (x / as.vector(st_area(g))) * cellsize # n_cells x n_attributes
@@ -366,9 +366,9 @@ interpolate_aw_sf_stars = function(x, to, extensive, ..., keep_NA = keep_NA, na.
 		Matrix::t(w) %*% x # n_cells x n_attributes
 	ret = as.matrix(ret)
 	dim(ret) = c(ncol(w), ncol(x)) # needed for the case of ncol(x) == 1
-	ret[rs == 0.0, ] = NA
+	ret[cs == 0.0, ] = NA
 	if (!extensive)
-		ret = ret / rs
+		ret = ret / cs
 
 	# redimension:
 	dm = stars::st_dimensions(to)[1:2]
