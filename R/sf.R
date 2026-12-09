@@ -40,6 +40,9 @@ st_as_sf = function(x, ...) UseMethod("st_as_sf")
 #' @export
 st_as_sf.data.frame = function(x, ..., agr = NA_agr_, coords, wkt,
 		dim = "XYZ", remove = TRUE, na.fail = TRUE, sf_column_name = NULL) {
+	# sf methods use data.frame indexing, which differs from data.table's.
+	if (inherits(x, "data.table"))
+		x = as.data.frame(x)
 	if (! missing(wkt)) {
 		if (remove)
 			x[[wkt]] = st_as_sfc(as.character(x[[wkt]]))
