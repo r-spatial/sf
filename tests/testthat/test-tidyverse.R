@@ -7,6 +7,24 @@ test_that("select works", {
   expect_s3_class(nc |> select(AREA), "sf")
 })
 
+test_that("distinct evaluates only selected geometry keys", {
+  skip_if_not_installed("dplyr", "1.0.0")
+  old_s2 = sf_use_s2(TRUE)
+  on.exit(sf_use_s2(old_s2))
+  x = st_sf(id = c(1L, 1L, 2L), geometry = st_as_sfc(c(
+    "POLYGON ((0 0, 1 1, 1 0, 0 1, 0 0))",
+    "POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))",
+    "POLYGON ((2 0, 3 0, 3 1, 2 1, 2 0))"), crs = 4326))
+
+  out = distinct(x, across(-geometry), .keep_all = TRUE)
+  expect_identical(out$id, c(1L, 2L))
+  expect_identical(st_geometry(out), st_geometry(x)[c(1L, 3L)])
+
+  out = distinct(x, geometry = id)
+  expect_false(inherits(out, "sf"))
+  expect_identical(out$geometry, c(1L, 2L))
+})
+
 test_that("filter to sfc works", {
   skip_if_not_installed("dplyr")
   tbl = tibble(a = c("A", "B", "C"),

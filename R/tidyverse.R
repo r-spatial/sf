@@ -373,31 +373,47 @@ count.sf <- function(x, ..., wt = NULL, sort = FALSE, name = "n", .drop_geometry
 #' if (require(dplyr, quietly = TRUE)) {
 #'  nc[c(1:100, 1:10), ] |> distinct() |> nrow()
 #' }
-#' @details \code{distinct} gives distinct records for which all attributes and geometries are distinct; \link{st_equals} is used to find out which geometries are distinct.
+#' @details With no keys specified, \code{distinct} compares all attributes and geometries. Geometry comparisons use \link{st_equals} by default.
+#' When the keys are all attributes, geometry equality is not evaluated.
+#' \code{.keep_all = TRUE} retains the original geometry of the first row for
+#' each distinct key. Otherwise, if the geometry column is dropped, the
+#' result is a data frame without class \code{sf}.
 distinct.sf <- function(.data, ..., .keep_all = FALSE, exact = FALSE, par = 0.) {
-	sf_column = attr(.data, "sf_column")
-	geom = st_geometry(.data)
-	eq = if (exact)
-			sapply(st_equals_exact(.data, par = par), head, n = 1)
-		else 
-			sapply(st_equals(.data), head, n = 1)
-	if (is.list(eq) && length(eq) == 0) # empty list: geometry was empty set
-		eq = integer(0)
-	empties = which(lengths(eq) == 0)
-	eq[ empties ] = empties[1] # first empty record
-	.data[[ sf_column ]] = unlist(eq)
-	class(.data) = setdiff(class(.data), "sf")
-
 	if (!requireNamespace("dplyr", quietly = TRUE))
 		stop("dplyr required: install that first") # nocov
 	if (!requireNamespace("rlang", quietly = TRUE))
 		stop("rlang required: install first?")
 
-	.data = dplyr::distinct(.data, ..., .keep_all = .keep_all)
-	if (is.null(.data[[ sf_column ]]))
+	sf_column = attr(.data, "sf_column")
+	class(.data) = setdiff(class(.data), "sf")
+	args = list(.data, rlang::enquos(...),
+		group_vars = dplyr::group_vars(.data), .keep_all = .keep_all)
+	# dplyr 1.0 did not accept an error context.
+	if ("caller_env" %in% names(formals(dplyr::distinct_prepare)))
+		args$caller_env = rlang::caller_env()
+	prep = do.call(dplyr::distinct_prepare, args)
+	keys = as.data.frame(prep$data)[prep$vars]
+	compare_geometry = inherits(keys[[sf_column]], "sfc")
+	if (compare_geometry) {
+		geom = keys[[sf_column]]
+		eq = if (exact)
+				sapply(st_equals_exact(geom, par = par), head, n = 1)
+			else
+				sapply(st_equals(geom), head, n = 1)
+		if (is.list(eq) && length(eq) == 0) # empty list: geometry was empty set
+			eq = integer(0)
+		empties = which(lengths(eq) == 0)
+		eq[ empties ] = empties[1] # first empty record
+		keys[[sf_column]] = unlist(eq)
+	}
+
+	rows = vctrs::vec_unique_loc(keys)
+	.data = dplyr::dplyr_row_slice(dplyr::select(prep$data, dplyr::all_of(prep$keep)), rows)
+	if (!inherits(.data[[sf_column]], "sfc"))
 		.data
 	else {
-		.data[[ sf_column ]] = geom[ .data[[ sf_column ]] ]
+		if (compare_geometry)
+			.data[[sf_column]] = geom[keys[[sf_column]][rows]]
 		st_as_sf(.data, sf_column_name = sf_column)
 	}
 }

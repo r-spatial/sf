@@ -310,7 +310,11 @@ In case \code{do_union} is \code{FALSE}, \code{summarise} will simply combine ge
 The functions \code{count} and \code{tally} drop all geometries.
 For counting geometries use \code{summarise(.data, n = n(), .by = "geometry")}.
 
-\code{distinct} gives distinct records for which all attributes and geometries are distinct; \link{st_equals} is used to find out which geometries are distinct.
+With no keys specified, \code{distinct} compares all attributes and geometries. Geometry comparisons use \link{st_equals} by default.
+When the keys are all attributes, geometry equality is not evaluated.
+\code{.keep_all = TRUE} retains the original geometry of the first row for
+each distinct key. Otherwise, if the geometry column is dropped, the
+result is a data frame without class \code{sf}.
 
 \code{nest} assumes that a simple feature geometry list-column was among the columns that were nested.
 }
