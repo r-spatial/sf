@@ -5,7 +5,7 @@
 #' They will eventually be completely removed.
 #' 
 #' * Use [st_read()] instead of `st_read_db()`.
-#' * Use [st_write()] instead_of `st_write_db()`
+#' * Use [st_write()] instead of `st_write_db()`
 #' @param conn open database connection
 #' @param table table name
 #' @param geom_column deprecated. Geometry column name

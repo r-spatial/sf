@@ -151,7 +151,7 @@ st_crs.default = function(x, ...) NA_crs_
 
 #' Set or replace coordinate reference system from object
 #'
-#' Set or replace retrieve coordinate reference system from object
+#' Set or replace coordinate reference system from object
 #' @name st_crs
 #' @param value one of (i) character: a string accepted by GDAL, (ii) integer, a valid EPSG value (numeric), or (iii) an object of class \code{crs}.
 #' @details In case a coordinate reference system is replaced, no transformation takes

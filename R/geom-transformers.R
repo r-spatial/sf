@@ -458,7 +458,7 @@ st_inscribed_circle.sf = function(x, dTolerance, ...) {
 #' @details \code{st_minimum_rotated_rectangle} returns the minimum
 #' rotated rectangular POLYGON which encloses the input geometry. The
 #' rectangle has width equal to the minimum diameter, and a longer
-#' length. If the convex hill of the input is degenerate (a line or
+#' length. If the convex hull of the input is degenerate (a line or
 #' point) a linestring or point is returned.
 #' @export
 st_minimum_rotated_rectangle = function(x, ...)
@@ -516,7 +516,7 @@ st_minimum_bounding_circle.sf = function(x, ...) {
 
 #' @name geos_unary
 #' @export
-#' @param envelope object of class \code{sfc} or \code{sfg} containing a \code{POLYGON} with the envelope for a voronoi diagram; this only takes effect when it is larger than the default envelope, chosen when \code{envelope} is an empty polygon
+#' @param envelope object of class \code{sfc} or \code{sfg} containing a \code{POLYGON} with the envelope for a Voronoi diagram; this only takes effect when it is larger than the default envelope, chosen when \code{envelope} is an empty polygon
 #' @param point_order logical; preserve point order if TRUE and GEOS version >= 3.12; overrides bOnlyEdges
 #' @details \code{st_voronoi} creates voronoi tessellation. \code{st_voronoi} requires GEOS version 3.5 or above
 #' @examples

@@ -1,4 +1,4 @@
-#' Create a regular tesselation over the bounding box of an sf or sfc object
+#' Create a regular tessellation over the bounding box of an sf or sfc object
 #'
 #' Create a square or hexagonal grid covering the bounding box of the geometry of an sf or sfc object
 #' @param x object of class \link{sf} or \link{sfc}
@@ -127,7 +127,7 @@ st_make_grid = function(x,
 		stop("unknown value of `what'")
 }
 
-### hex grid tesselation that
+### hex grid tessellation that
 ## - covers a bounding box st_bbox(obj)
 ## - contains pt
 ## - has x spacing dx: the shortest distance between x coordinates with identical y coordinate

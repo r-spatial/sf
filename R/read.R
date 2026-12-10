@@ -100,7 +100,7 @@ set_utf8 = function(x) {
 #' @seealso \link{st_layers}, \link{st_drivers}
 #' @examples
 #' nc = st_read(system.file("shape/nc.shp", package="sf"))
-#' summary(nc) # note that AREA was computed using Euclidian area on lon/lat degrees
+#' summary(nc) # note that AREA was computed using Euclidean area on lon/lat degrees
 #'
 #' ## only three fields by select clause
 #' ## only two features by where clause

@@ -7,7 +7,7 @@
 #' @param pairwise logical; deprecated in favour of `by_element`
 #' @param ... ignored
 #' @seealso \link{st_nearest_feature} for finding the nearest feature
-#' @return an \link{sfc} object with all two-point \code{LINESTRING} geometries of point pairs from the first to the second geometry, of length x * y if `by_element=FALSE` (with y cycling fastest), or lf length `length(x)` when `by_element=TRUE`. See examples for ideas how to convert these to \code{POINT} geometries.
+#' @return an \link{sfc} object with all two-point \code{LINESTRING} geometries of point pairs from the first to the second geometry, of length x * y if `by_element=FALSE` (with y cycling fastest), or of length `length(x)` when `by_element=TRUE`. See examples for ideas how to convert these to \code{POINT} geometries.
 #' @details in case \code{x} lies inside \code{y}, when using S2, the end points 
 #' are on polygon boundaries, when using GEOS the end point are identical to \code{x}.
 #' @examples

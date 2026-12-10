@@ -32,7 +32,7 @@ format.sfc = function(x, ..., width = 30) {
 #' @return an object of class \code{sfc}, which is a classed list-column with simple feature geometries.
 #'
 #' @details A simple feature geometry list-column is a list of class
-#' \code{c("stc_TYPE", "sfc")} which most often contains objects of identical type;
+#' \code{c("sfc_TYPE", "sfc")} which most often contains objects of identical type;
 #' in case of a mix of types or an empty set, \code{TYPE} is set to the
 #' superclass \code{GEOMETRY}.
 #' @examples
