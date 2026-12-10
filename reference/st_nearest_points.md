@@ -47,7 +47,7 @@ st_nearest_points(x, y, ...)
 an [sfc](https://r-spatial.github.io/sf/reference/sfc.md) object with
 all two-point `LINESTRING` geometries of point pairs from the first to
 the second geometry, of length x \* y if `by_element=FALSE` (with y
-cycling fastest), or lf length `length(x)` when `by_element=TRUE`. See
+cycling fastest), or of length `length(x)` when `by_element=TRUE`. See
 examples for ideas how to convert these to `POINT` geometries.
 
 ## Details

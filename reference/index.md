@@ -314,7 +314,7 @@
   : Return 'm' range of a simple feature or simple feature set
 
 - [`st_make_grid()`](https://r-spatial.github.io/sf/reference/st_make_grid.md)
-  : Create a regular tesselation over the bounding box of an sf or sfc
+  : Create a regular tessellation over the bounding box of an sf or sfc
   object
 
 - [`st_nearest_feature()`](https://r-spatial.github.io/sf/reference/st_nearest_feature.md)

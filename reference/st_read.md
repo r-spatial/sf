@@ -247,7 +247,7 @@ nc = st_read(system.file("shape/nc.shp", package="sf"))
 #> Dimension:     XY
 #> Bounding box:  xmin: -84.32385 ymin: 33.88199 xmax: -75.45698 ymax: 36.58965
 #> Geodetic CRS:  NAD27
-summary(nc) # note that AREA was computed using Euclidian area on lon/lat degrees
+summary(nc) # note that AREA was computed using Euclidean area on lon/lat degrees
 #>       AREA          PERIMETER         CNTY_         CNTY_ID            NAME    
 #>  Min.   :0.0420   Min.   :0.999   Min.   :1825   Min.   :1825   Length   :100  
 #>  1st Qu.:0.0910   1st Qu.:1.324   1st Qu.:1902   1st Qu.:1902   N.unique :100  

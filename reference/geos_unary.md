@@ -154,7 +154,7 @@ st_exterior_ring(x, ...)
 - envelope:
 
   object of class `sfc` or `sfg` containing a `POLYGON` with the
-  envelope for a voronoi diagram; this only takes effect when it is
+  envelope for a Voronoi diagram; this only takes effect when it is
   larger than the default envelope, chosen when `envelope` is an empty
   polygon
 
@@ -233,7 +233,7 @@ controls the number of points per quadrant to approximate the circle.
 
 `st_minimum_rotated_rectangle` returns the minimum rotated rectangular
 POLYGON which encloses the input geometry. The rectangle has width equal
-to the minimum diameter, and a longer length. If the convex hill of the
+to the minimum diameter, and a longer length. If the convex hull of the
 input is degenerate (a line or point) a linestring or point is returned.
 
 `st_minimum_bounding_circle` returns a geometry which represents the

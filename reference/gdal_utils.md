@@ -31,7 +31,7 @@ gdal_utils(
 
 - source:
 
-  character; name of input layer(s); for `warp`, `buidvrt` or
+  character; name of input layer(s); for `warp`, `buildvrt` or
   `mdimtranslate` this can be more than one
 
 - destination:
@@ -189,7 +189,7 @@ st_read(in_file)
 #> Band 1 Block=20x20 Type=Byte, ColorInterp=Gray
 #>     Computed Min/Max=74.000,255.000
 #> Reading layer `storms_xyz' from data source 
-#>   `/tmp/Rtmp474FkJ/file24ae11fdd30c.gpkg' using driver `GPKG'
+#>   `/tmp/RtmpNbSm39/file20f077b297c2.gpkg' using driver `GPKG'
 #> Simple feature collection with 71 features and 0 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XYZ

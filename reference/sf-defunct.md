@@ -8,7 +8,7 @@ These functions are provided for compatibility with older version of
 
 - Use
   [`st_write()`](https://r-spatial.github.io/sf/reference/st_write.md)
-  instead_of `st_write_db()`
+  instead of `st_write_db()`
 
 ## Usage
 

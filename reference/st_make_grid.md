@@ -1,4 +1,4 @@
-# Create a regular tesselation over the bounding box of an sf or sfc object
+# Create a regular tessellation over the bounding box of an sf or sfc object
 
 Create a square or hexagonal grid covering the bounding box of the
 geometry of an sf or sfc object

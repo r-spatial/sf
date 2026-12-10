@@ -40,9 +40,9 @@ matrix; element `[i,j]` has nine characters, referring to the DE9-IM
 relationship between `x[i]` and `y[j]`, encoded as
 IxIy,IxBy,IxEy,BxIy,BxBy,BxEy,ExIy,ExBy,ExEy where I refers to interior,
 B to boundary, and E to exterior, and e.g. BxIy the dimensionality of
-the intersection of the the boundary of `x[i]` and the interior of
-`y[j]`, which is one of: 0, 1, 2, or F; digits denoting dimensionality
-of intersection, F denoting no intersection. When `pattern` is given, a
+the intersection of the boundary of `x[i]` and the interior of `y[j]`,
+which is one of: 0, 1, 2, or F; digits denoting dimensionality of
+intersection, F denoting no intersection. When `pattern` is given, a
 dense logical matrix or sparse index list returned with matches to the
 given pattern; see
 [st_intersects](https://r-spatial.github.io/sf/reference/geos_binary_pred.md)

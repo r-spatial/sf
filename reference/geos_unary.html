@@ -179,7 +179,7 @@ meters.</p></dd>
 
 
 <dt id="arg-envelope">envelope<a class="anchor" aria-label="anchor" href="#arg-envelope"></a></dt>
-<dd><p>object of class <code>sfc</code> or <code>sfg</code> containing a <code>POLYGON</code> with the envelope for a voronoi diagram; this only takes effect when it is larger than the default envelope, chosen when <code>envelope</code> is an empty polygon</p></dd>
+<dd><p>object of class <code>sfc</code> or <code>sfg</code> containing a <code>POLYGON</code> with the envelope for a Voronoi diagram; this only takes effect when it is larger than the default envelope, chosen when <code>envelope</code> is an empty polygon</p></dd>
 
 
 <dt id="arg-point-order">point_order<a class="anchor" aria-label="anchor" href="#arg-point-order"></a></dt>
@@ -232,7 +232,7 @@ center point and a boundary point of every circle, otherwise a circle (buffer) i
 <p><code>st_minimum_rotated_rectangle</code> returns the minimum
 rotated rectangular POLYGON which encloses the input geometry. The
 rectangle has width equal to the minimum diameter, and a longer
-length. If the convex hill of the input is degenerate (a line or
+length. If the convex hull of the input is degenerate (a line or
 point) a linestring or point is returned.</p>
 <p><code>st_minimum_bounding_circle</code>
 returns a geometry which represents the "minimum bounding circle",

@@ -2,7 +2,7 @@
 
 Retrieve coordinate reference system from sf or sfc object
 
-Set or replace retrieve coordinate reference system from object
+Set or replace coordinate reference system from object
 
 ## Usage
 
