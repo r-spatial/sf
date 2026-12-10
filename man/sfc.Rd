@@ -63,7 +63,7 @@ For data.frame alternatives see \code{\link[=st_sf]{st_sf()}}. To convert a fore
 }
 \details{
 A simple feature geometry list-column is a list of class
-\code{c("stc_TYPE", "sfc")} which most often contains objects of identical type;
+\code{c("sfc_TYPE", "sfc")} which most often contains objects of identical type;
 in case of a mix of types or an empty set, \code{TYPE} is set to the
 superclass \code{GEOMETRY}.
 

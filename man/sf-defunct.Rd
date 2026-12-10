@@ -43,7 +43,7 @@ These functions are provided for compatibility with older version of \code{sf}.
 They will eventually be completely removed.
 \itemize{
 \item Use \code{\link[=st_read]{st_read()}} instead of \code{st_read_db()}.
-\item Use \code{\link[=st_write]{st_write()}} instead_of \code{st_write_db()}
+\item Use \code{\link[=st_write]{st_write()}} instead of \code{st_write_db()}
 }
 }
 \details{

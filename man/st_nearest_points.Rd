@@ -27,7 +27,7 @@ st_nearest_points(x, y, ..., by_element = FALSE)
 \item{pairwise}{logical; deprecated in favour of \code{by_element}}
 }
 \value{
-an \link{sfc} object with all two-point \code{LINESTRING} geometries of point pairs from the first to the second geometry, of length x * y if \code{by_element=FALSE} (with y cycling fastest), or lf length \code{length(x)} when \code{by_element=TRUE}. See examples for ideas how to convert these to \code{POINT} geometries.
+an \link{sfc} object with all two-point \code{LINESTRING} geometries of point pairs from the first to the second geometry, of length x * y if \code{by_element=FALSE} (with y cycling fastest), or of length \code{length(x)} when \code{by_element=TRUE}. See examples for ideas how to convert these to \code{POINT} geometries.
 }
 \description{
 get nearest points between pairs of geometries

@@ -181,7 +181,7 @@ that reside in the same directory, only one of them having extension \code{.shp}
 }
 \examples{
 nc = st_read(system.file("shape/nc.shp", package="sf"))
-summary(nc) # note that AREA was computed using Euclidian area on lon/lat degrees
+summary(nc) # note that AREA was computed using Euclidean area on lon/lat degrees
 
 ## only three fields by select clause
 ## only two features by where clause

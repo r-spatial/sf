@@ -2,7 +2,7 @@
 % Please edit documentation in R/make_grid.R
 \name{st_make_grid}
 \alias{st_make_grid}
-\title{Create a regular tesselation over the bounding box of an sf or sfc object}
+\title{Create a regular tessellation over the bounding box of an sf or sfc object}
 \usage{
 st_make_grid(
   x,

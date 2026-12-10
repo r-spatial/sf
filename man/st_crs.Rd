@@ -84,7 +84,7 @@ argument, or (invisibly) the previous value if it is being set.
 \description{
 Retrieve coordinate reference system from sf or sfc object
 
-Set or replace retrieve coordinate reference system from object
+Set or replace coordinate reference system from object
 }
 \details{
 The *crs functions create, get, set or replace the \code{crs} attribute
