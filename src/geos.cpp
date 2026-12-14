@@ -69,8 +69,8 @@ typedef int (* dist_parfn)(GEOSContextHandle_t, const GEOSGeometry *, const GEOS
 typedef char (* log_fn)(GEOSContextHandle_t, const GEOSGeometry *, const GEOSGeometry *);
 typedef char (* log_prfn)(GEOSContextHandle_t, const GEOSPreparedGeometry *,
 	const GEOSGeometry *);
-typedef GEOSGeom (* geom_fn)(GEOSContextHandle_t, const GEOSGeom, const GEOSGeom);
-typedef GEOSGeom (* geom_fnp)(GEOSContextHandle_t, const GEOSGeom, const GEOSGeom, double grid_size);
+typedef GEOSGeom (* geom_fn)(GEOSContextHandle_t, const GEOSGeometry *, const GEOSGeometry *);
+typedef GEOSGeom (* geom_fnp)(GEOSContextHandle_t, const GEOSGeometry *, const GEOSGeometry *, double grid_size);
 
 static void __errorHandler(const char *fmt, ...) { // #nocov start
 
