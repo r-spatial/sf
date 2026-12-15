@@ -158,8 +158,16 @@ st_join.sf = function(x, y, join = st_intersects, ..., suffix = c(".x", ".y"),
 	# create match index ix & i:
 	if (largest) {
 		x$.grp_a = y$.grp_b = NULL # clean up
-		i$.size = if (all(st_dimension(i) < 2)) st_length(i) else st_area(i)
-		l = lapply(split(i, i$.grp_a), function(x) x[which.max(x$.size), ]$.grp_b)
+		# #2659:
+		#i$.size = if (all(st_dimension(i) < 2)) st_length(i) else st_area(i)
+		#l = lapply(split(i, i$.grp_a), function(x) x[which.max(x$.size), ]$.grp_b)
+		l = lapply(split(i, i$.grp_a), function(g) {
+			size = if (all(st_dimension(g) < 2))
+				st_length(g)
+			else
+				st_area(g)
+			g[which.max(size), ]$.grp_b
+		})
 		ix = as.integer(names(l)) # non-empty x features
 		i = unlist(l) # matching largest y feature
 		if (left) { # fill NA's
