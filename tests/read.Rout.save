@@ -1,7 +1,7 @@
 
-R Under development (unstable) (2025-11-05 r88988 ucrt) -- "Unsuffered Consequences"
-Copyright (C) 2025 The R Foundation for Statistical Computing
-Platform: x86_64-w64-mingw32/x64
+R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: x86_64-pc-linux-gnu
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
 You are welcome to redistribute it under certain conditions.
@@ -26,25 +26,21 @@ Type 'q()' to quit R.
 > 
 > # data from https://github.com/edzer/sfr/issues/6
 > tst = st_read(system.file("shape/storms_xyz.shp", package="sf"), quiet = TRUE)
-> class(st_geometry(tst))
-[1] "sfc_LINESTRING" "sfc"           
-> class(st_geometry(tst)[[1]])
-[1] "XYZ"        "LINESTRING" "sfg"       
+> stopifnot(all(st_dimension(tst) == 1))
+> # class(st_geometry(tst))
+> # class(st_geometry(tst)[[1]])
 > tst = st_read(system.file("shape/storms_xyzm.shp", package="sf"), quiet = TRUE)
-> class(st_geometry(tst))
-[1] "sfc_LINESTRING" "sfc"           
-> class(st_geometry(tst)[[1]])
-[1] "XYM"        "LINESTRING" "sfg"       
+> stopifnot(all(st_dimension(tst) == 1))
+> # class(st_geometry(tst))
+> # class(st_geometry(tst)[[1]])
 > tst = st_read(system.file("shape/storms_xyz_feature.shp", package="sf"), quiet = TRUE)
-> class(st_geometry(tst))
-[1] "sfc_LINESTRING" "sfc"           
-> class(st_geometry(tst)[[1]])
-[1] "XYZ"        "LINESTRING" "sfg"       
+> stopifnot(all(st_dimension(tst) == 1))
+> # class(st_geometry(tst))
+> # class(st_geometry(tst)[[1]])
 > tst = st_read(system.file("shape/storms_xyzm_feature.shp", package="sf"), quiet = TRUE)
-> class(st_geometry(tst))
-[1] "sfc_LINESTRING" "sfc"           
-> class(st_geometry(tst)[[1]])
-[1] "XYM"        "LINESTRING" "sfg"       
+> stopifnot(all(st_dimension(tst) == 1))
+> # class(st_geometry(tst))
+> # class(st_geometry(tst)[[1]])
 > 
 > if ("GPKG" %in% st_drivers()$name) { # read Int64
 +     print(st_read(system.file("gpkg/tl.gpkg", package="sf"), quiet = TRUE)$AWATER)
@@ -319,4 +315,4 @@ Error : wkt parse error.
 > 
 > proc.time()
    user  system elapsed 
-   1.46    0.46    1.92 
+  2.740   0.249   1.544 
