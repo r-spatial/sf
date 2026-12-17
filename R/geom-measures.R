@@ -207,7 +207,8 @@ st_distance = function(x, y, ..., dist_fun, by_element = FALSE,
 				  CPL_geos_dist_by_element(x, y, which, par)
 			} else {
 				if (missing_y && inherits(x, "sfc_POINT") && which == "Euclidean") {
-					m = as.matrix(stats::dist(cc <- st_coordinates(x)))
+					cc = st_coordinates(x)
+					m = as.matrix(stats::dist(cc[, 1:2, drop = FALSE]))
 					e = is.na(cc[,1])
 					diag(m)[e] = NA_real_
 					m
