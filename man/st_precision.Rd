@@ -25,7 +25,7 @@ Get precision
 Set precision attribute (without changing coordinates)
 }
 \details{
-If \code{precision} is a \code{units} object, the object on which we set precision must have a coordinate reference system with compatible distance units.
+If \code{precision} is a \code{units} object, the object on which we set precision must have a coordinate reference system with compatible distance units. A distance, such as 1 cm, is converted to its inverse in the units of the coordinates: 100 if they are in m. The inverse, such as 100 1/m, can also be given.
 
 Setting a \code{precision} has no direct effect on coordinates of geometries, but merely set an attribute tag to an \code{sfc} object.
 The effect takes place in \link{st_as_binary} or, more precise, in the C++ function \code{CPL_write_wkb}, where simple feature geometries are being serialized to well-known-binary (WKB).
