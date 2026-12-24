@@ -270,44 +270,46 @@ st_is_longlat = function(x) {
 }
 
 # a = "b" => a is the proj.4 unit (try: cs2cs -lu); "b" is the udunits2 unit
+# These are names, not units objects: objects would be stored at build time, in the format of
+# the version of units used then
 udunits_from_proj = list(
 #   PROJ.4     UDUNITS
-	`km` =     as_units("km"),
-	`m` =      as_units("m"),
-	`dm` =     as_units("dm"),
-	`cm` =     as_units("cm"),
-	`mm` =     as_units("mm"),
-	`kmi` =    as_units("nautical_mile"),
-	`in` =     as_units("in"),
-	`ft` =     as_units("ft"),
-	`yd` =     as_units("yd"),
-	`mi` =     as_units("mi"),
-	`fath` =   as_units("fathom"),
-	`ch` =     as_units("chain"),
-	`link` =   as_units("link", check_is_valid = FALSE), # not (yet) existing; set in .onLoad()
- 	`us-in` =  as_units("us_in", check_is_valid = FALSE),
-	`us-ft` =  as_units("US_survey_foot"),
-	`us-yd` =  as_units("US_survey_yard"),
-	`us-ch` =  as_units("chain"),
-	`us-mi` =  as_units("US_survey_mile"),
-	`ind-yd` = as_units("ind_yd", check_is_valid = FALSE),
-	`ind-ft` = as_units("ind_ft", check_is_valid = FALSE),
-	`ind-ch` = as_units("ind_ch", check_is_valid = FALSE),
-	`kilometre` =  as_units("km"),
-	`metre` =  as_units("m"),
-	`decimetre` =     as_units("dm"),
-	`centimetre` =     as_units("cm"),
-	`millimetre` =     as_units("mm"),
-	`nautical mile` = as_units("nautical_mile"),
-	`Statute mile` = as_units("mi"),
- 	`US survey inch` =  as_units("us_in", check_is_valid = FALSE),
-	`US survey foot` =  as_units("US_survey_foot"),
-	`US survey yard` =  as_units("US_survey_yard"),
-	`US survey chain` =  as_units("chain"),
-	`US survey mile` =  as_units("US_survey_mile"),
-	`Indian yard (1937)` = as_units("ind_yd", check_is_valid = FALSE),
-	`Indian foot (1937)` = as_units("ind_ft", check_is_valid = FALSE),
-	`Indian chain` = as_units("ind_ch", check_is_valid = FALSE)
+	`km` =     "km",
+	`m` =      "m",
+	`dm` =     "dm",
+	`cm` =     "cm",
+	`mm` =     "mm",
+	`kmi` =    "nautical_mile",
+	`in` =     "in",
+	`ft` =     "ft",
+	`yd` =     "yd",
+	`mi` =     "mi",
+	`fath` =   "fathom",
+	`ch` =     "chain",
+	`link` =   "link", # defined by sf_add_proj_units(), like us_in and ind_*
+ 	`us-in` =  "us_in",
+	`us-ft` =  "US_survey_foot",
+	`us-yd` =  "US_survey_yard",
+	`us-ch` =  "chain",
+	`us-mi` =  "US_survey_mile",
+	`ind-yd` = "ind_yd",
+	`ind-ft` = "ind_ft",
+	`ind-ch` = "ind_ch",
+	`kilometre` =  "km",
+	`metre` =  "m",
+	`decimetre` =     "dm",
+	`centimetre` =     "cm",
+	`millimetre` =     "mm",
+	`nautical mile` = "nautical_mile",
+	`Statute mile` = "mi",
+ 	`US survey inch` =  "us_in",
+	`US survey foot` =  "US_survey_foot",
+	`US survey yard` =  "US_survey_yard",
+	`US survey chain` =  "chain",
+	`US survey mile` =  "US_survey_mile",
+	`Indian yard (1937)` = "ind_yd",
+	`Indian foot (1937)` = "ind_ft",
+	`Indian chain` = "ind_ch"
 )
 
 crs_ud_unit = function(x) {
@@ -322,8 +324,9 @@ crs_ud_unit = function(x) {
 			u = try(as_units(x$units_gdal), silent = TRUE)
 			if (inherits(u, "try-error"))
 				u = NULL
-		}
-		u
+			u
+		} else
+			as_units(u, check_is_valid = FALSE) # may need sf_add_proj_units()
 	} else
 		NULL #2049
 }

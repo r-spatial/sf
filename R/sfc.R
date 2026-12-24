@@ -430,7 +430,7 @@ st_precision.sfc <- function(x) {
 #'
 #' @rdname st_precision
 #' @param precision numeric, or object of class \code{units} with distance units (but see details); see \link{st_as_binary} for how to do this.
-#' @details If \code{precision} is a \code{units} object, the object on which we set precision must have a coordinate reference system with compatible distance units.
+#' @details If \code{precision} is a \code{units} object, the object on which we set precision must have a coordinate reference system with compatible distance units. A distance, such as 1 cm, is converted to its inverse in the units of the coordinates: 100 if they are in m. The inverse, such as 100 1/m, can also be given.
 #'
 #' Setting a \code{precision} has no direct effect on coordinates of geometries, but merely set an attribute tag to an \code{sfc} object.
 #' The effect takes place in \link{st_as_binary} or, more precise, in the C++ function \code{CPL_write_wkb}, where simple feature geometries are being serialized to well-known-binary (WKB).
@@ -462,6 +462,8 @@ st_set_precision.sfc <- function(x, precision) {
 		u = st_crs(x)$ud_unit
 		if (is.null(u))
 			stop("cannot use precision expressed as units when target object has no units (CRS) set")
+		if (length(units(precision)$numerator)) # a distance, not yet its inverse
+			precision = 1/precision
 		units(precision) = 1/u # convert
 		precision = as.numeric(precision)
 	}

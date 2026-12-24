@@ -1,5 +1,9 @@
 # version 1.1-5
 
+* `st_set_precision()` inverts angles, as it did with distances: for coordinates in degrees, a precision of 0.1 degree is now 10, and was 3.05e-05. It no longer needs that `units` converts a unit into its inverse, which will be an error
+
+* the units of coordinate reference systems are created when needed, and not when `sf` is installed, so that `sf` does not have to be reinstalled when `units` changes how it stores them
+
 * consider `POINT(Inf Inf)` more consistently as `POINT EMPTY`; #2644 #2646
 
 * `st_interpolate_aw()` involving raster (stars) objects use sparse matrices for overlap franctions; #2645
