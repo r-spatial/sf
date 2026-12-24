@@ -1651,7 +1651,7 @@ Rcpp::List CPL_grid_intersection_fractions(Rcpp::NumericVector p, Rcpp::List geo
 
 // [[Rcpp::export(rng=false)]]
 Rcpp::List CPL_intersection_fractions(Rcpp::NumericMatrix xa, Rcpp::NumericMatrix xb, 
-		Rcpp::NumericMatrix ya, Rcpp::NumericMatrix yb, double eps = 1e-9) {
+		Rcpp::NumericMatrix ya, Rcpp::NumericMatrix yb, double eps = 1e-6) {
 	// move to stars.cpp?
 	Rcpp::IntegerVector row;
 	Rcpp::IntegerVector col;
@@ -1662,15 +1662,17 @@ Rcpp::List CPL_intersection_fractions(Rcpp::NumericMatrix xa, Rcpp::NumericMatri
 			if (xa(i,0) < xb(j,1) && xa(i,1) > xb(j,0)) { /* x overlaps: */
 				double ovx = std::min(xa(i,1), xb(j,1)) - std::max(xa(i,0), xb(j,0));
 				double dx = xa(i,1) - xa(i,0);
+				if (ovx <= eps * std::min(dx, xb(j,1) - xb(j,0))) /* shared edge, up to rounding error */
+					continue;
 				for (int k = 0; k < ya.nrow(); k++) {
 					for (int l = 0; l < yb.nrow(); l++) {
 						if (ya(k,0) < yb(l,1) && ya(k,1) > yb(l,0)) { /* ... and y overlaps: */
-							double ov = ovx * (std::min(ya(k,1), yb(l,1)) - std::max(ya(k,0), yb(l,0)));
+							double ovy = std::min(ya(k,1), yb(l,1)) - std::max(ya(k,0), yb(l,0));
 							double dy = ya(k,1) - ya(k,0);
-							if (ov > eps) {
+							if (ovy > eps * std::min(dy, yb(l,1) - yb(l,0))) {
 								row.push_back(k * xa.nrow() + i);
 								col.push_back(l * xb.nrow() + j);
-								val.push_back(ov / (dx * dy));
+								val.push_back((ovx * ovy) / (dx * dy));
 							}
 						}
 					}
