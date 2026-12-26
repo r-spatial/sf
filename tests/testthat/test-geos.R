@@ -62,6 +62,12 @@ test_that("geos ops give warnings and errors on longlat", {
 		expect_silent(st_distance(x, y))
 })
 
+test_that("st_distance() works for a single projected point", {
+	d = st_distance(st_sfc(st_point(c(3, 4)), crs = 3857))
+	expect_equal(dim(d), c(1, 1))
+	expect_equal(d[1, 1], units::set_units(0, "m"))
+})
+
 test_that("st_area() works on GEOMETRY in longlat (#131)", {
   skip_if_not_installed("lwgeom")
   single <- list(rbind(c(0,0), c(1,0), c(1, 1), c(0,1), c(0,0))) |> st_polygon()
