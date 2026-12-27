@@ -94,10 +94,13 @@ test_that("st_precision()", {
     expect_identical(st_set_precision(x, 1e-2), x)
 
 	expect_identical(x, st_set_precision(x, units::set_units(100, m)))
+	expect_equal(st_precision(st_set_precision(x, units::set_units(1, cm))), 100)
+	expect_equal(st_precision(st_set_precision(x, units::set_units(100, 1/m))), 100)
 	expect_error(st_set_precision(x, units::set_units(100, kg)))
 	x <- st_transform(x, 4326)
 	expect_silent(st_set_precision(x, units::set_units(0.001, rad)))
 	expect_silent(st_set_precision(x, units::set_units(0.1, degree)))
+	expect_equal(st_precision(st_set_precision(x, units::set_units(0.1, degree))), 10)
 	expect_error(st_set_precision(x, units::set_units(0.001, degree_C)))
 })
 
