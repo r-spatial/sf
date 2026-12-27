@@ -77,7 +77,7 @@ Set precision attribute (without changing coordinates)"><meta property="og:image
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>If <code>precision</code> is a <code>units</code> object, the object on which we set precision must have a coordinate reference system with compatible distance units.</p>
+    <p>If <code>precision</code> is a <code>units</code> object, the object on which we set precision must have a coordinate reference system with compatible distance units. A distance, such as 1 cm, is converted to its inverse in the units of the coordinates: 100 if they are in m. The inverse, such as 100 1/m, can also be given.</p>
 <p>Setting a <code>precision</code> has no direct effect on coordinates of geometries, but merely set an attribute tag to an <code>sfc</code> object.
 The effect takes place in <a href="st_as_binary.html">st_as_binary</a> or, more precise, in the C++ function <code>CPL_write_wkb</code>, where simple feature geometries are being serialized to well-known-binary (WKB).
 This happens always when routines are called in GEOS library (geometrical operations or predicates), for writing geometries using <a href="st_write.html">st_write</a> or <a href="st_write.html">write_sf</a>, <code>st_make_valid</code> in package <code>lwgeom</code>; also <a href="aggregate.sf.html">aggregate</a> and <a href="tidyverse.html">summarise</a> by default union geometries, which calls a GEOS library function.

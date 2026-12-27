@@ -35,6 +35,9 @@ st_precision(x) <- value
 
 If `precision` is a `units` object, the object on which we set precision
 must have a coordinate reference system with compatible distance units.
+A distance, such as 1 cm, is converted to its inverse in the units of
+the coordinates: 100 if they are in m. The inverse, such as 100 1/m, can
+also be given.
 
 Setting a `precision` has no direct effect on coordinates of geometries,
 but merely set an attribute tag to an `sfc` object. The effect takes
