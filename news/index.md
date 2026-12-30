@@ -2,6 +2,11 @@
 
 ## version 1.1-5
 
+- [`rename()`](https://dplyr.tidyverse.org/reference/rename.html) no
+  longer fails, or returns a wrong `agr`, when attribute columns follow
+  a geometry column;
+  [\#2668](https://github.com/r-spatial/sf/issues/2668)
+
 - [`st_set_precision()`](https://r-spatial.github.io/sf/reference/st_precision.md)
   inverts angles, as it did with distances: for coordinates in degrees,
   a precision of 0.1 degree is now 10, and was 3.05e-05. It no longer

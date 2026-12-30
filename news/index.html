@@ -44,7 +44,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1-5" id="version-11-5">version 1.1-5<a class="anchor" aria-label="anchor" href="#version-11-5"></a></h2>
-<ul><li><p><code><a href="../reference/st_precision.html">st_set_precision()</a></code> inverts angles, as it did with distances: for coordinates in degrees, a precision of 0.1 degree is now 10, and was 3.05e-05. It no longer needs that <code>units</code> converts a unit into its inverse, which will be an error</p></li>
+<ul><li><p><code><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename()</a></code> no longer fails, or returns a wrong <code>agr</code>, when attribute columns follow a geometry column; <a href="https://github.com/r-spatial/sf/issues/2668" class="external-link">#2668</a></p></li>
+<li><p><code><a href="../reference/st_precision.html">st_set_precision()</a></code> inverts angles, as it did with distances: for coordinates in degrees, a precision of 0.1 degree is now 10, and was 3.05e-05. It no longer needs that <code>units</code> converts a unit into its inverse, which will be an error</p></li>
 <li><p>the units of coordinate reference systems are created when needed, and not when <code>sf</code> is installed, so that <code>sf</code> does not have to be reinstalled when <code>units</code> changes how it stores them</p></li>
 <li><p>consider <code>POINT(Inf Inf)</code> more consistently as <code>POINT EMPTY</code>; <a href="https://github.com/r-spatial/sf/issues/2644" class="external-link">#2644</a> <a href="https://github.com/r-spatial/sf/issues/2646" class="external-link">#2646</a></p></li>
 <li><p><code><a href="../reference/interpolate_aw.html">st_interpolate_aw()</a></code> involving raster (stars) objects use sparse matrices for overlap franctions; <a href="https://github.com/r-spatial/sf/issues/2645" class="external-link">#2645</a></p></li>
