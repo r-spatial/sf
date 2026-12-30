@@ -245,6 +245,45 @@ test_that("can rename geometry column with `rename()` (#1431)", {
   )
 })
 
+test_that("`rename()` keeps `agr` when attributes follow a geometry column (#2668)", {
+	skip_if_not_installed("dplyr")
+	pt = st_sfc(st_point(0:1))
+
+	x = st_sf(g = 1, geometry = pt)
+	x$n = 2
+	x$m = 3
+	st_agr(x) = c(g = "identity", n = "constant", m = "aggregate")
+
+	expect_identical(
+		st_agr(dplyr::rename(x, M = m)),
+		st_agr(c(g = "identity", n = "constant", M = "aggregate"))
+	)
+	expect_identical(
+		st_agr(dplyr::rename(x, G = g, N = n)),
+		st_agr(c(G = "identity", N = "constant", m = "aggregate"))
+	)
+	expect_identical(
+		st_agr(dplyr::rename(x, geom = geometry, N = n)),
+		st_agr(c(g = "identity", N = "constant", m = "aggregate"))
+	)
+	expect_identical(
+		st_agr(dplyr::rename(x, n = m, m = n)),
+		st_agr(c(g = "identity", m = "constant", n = "aggregate"))
+	)
+
+	# two geometry columns before the renamed column
+	y = st_sf(g = 1, a = pt, b = pt, sf_column_name = "a")
+	y$n = 2
+	y$m = 3
+	st_agr(y) = c(g = "identity", n = "constant", m = "aggregate")
+	out = dplyr::rename(y, total = n)
+	expect_identical(attr(out, "sf_column"), "a")
+	expect_identical(
+		st_agr(out),
+		st_agr(c(g = "identity", total = "constant", m = "aggregate"))
+	)
+})
+
 test_that("`rename_with()` correctly changes the sf_column attribute (#2215)", {
 	skip_if_not_installed("dplyr")
 	
