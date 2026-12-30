@@ -197,8 +197,8 @@ rename.sf <- function(.data, ...) {
 	if (!all(names(agr) %in% setdiff(names(.data), sf_column)))
 		stop("internal error: can't find `agr` columns") # nocov
 
-	# match by name: `loc` counts geometry columns, `agr` does not (#1472, #2668)
-	agr_pos = match(names(.data)[loc], names(agr))
+	# `loc` counts geometry columns, `agr` does not (#1472, #2668)
+	agr_pos = match(loc, which(!sapply(.data, inherits, "sfc")))
 	renamed = !is.na(agr_pos)
 	names(agr)[agr_pos[renamed]] = names(loc)[renamed]
 
