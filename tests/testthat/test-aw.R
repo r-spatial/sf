@@ -142,3 +142,36 @@ test_that("st_interpolate_aw: coinciding cell edges leave zero-area cells in the
   b = mk_raster(101:116, 2.5 + 0:3, 3.5 - 0:3) # coinciding cell edges
   test_ab(a, b)
 })
+
+test_that("st_interpolate_aw: raster-raster result does not depend on the cell size", {
+  skip_if_not_installed("stars")
+  suppressPackageStartupMessages(library(stars))
+
+  mk_raster = function(xmin, ymax, res, n, values)
+    st_as_stars(st_bbox(c(xmin = xmin, ymin = ymax - n * res, xmax = xmin + n * res, ymax = ymax)),
+      nx = n, ny = n, values = values)
+
+  # b is shifted by 0.3 cell, and covers a completely
+  for (res in c(1, 1e-3, 1e-4, 1e-5)) {
+    a = mk_raster(10, 50, res, 4, 1:16)
+    b = mk_raster(10 - 0.3 * res, 50 + 0.3 * res, res, 6, 0)
+    r = st_interpolate_aw(a, b, extensive = TRUE)[[1]]
+    expect_equal(sum(r, na.rm = TRUE), sum(1:16), tolerance = 1e-6)
+    expect_equal(sum(is.na(r)), 11)
+  }
+
+  # b is a subset of a: cells that only touch the missing cell are not affected
+  # by the rounding error in the coordinates of the shared edges
+  for (res in c(463.3127165, 231.65635825, 0.1)) {
+    xmin = -20015109.354 + 11 * 1200 * 463.3127165
+    ymax = 10007554.677 - 3 * 1200 * 463.3127165
+    values = replace(1:144, 66, NA)
+    a = mk_raster(xmin, ymax, res, 12, values)
+    for (i in 1:5) {
+      b = mk_raster(xmin + i * res, ymax - i * res, res, 7, 0)
+      for (extensive in c(TRUE, FALSE))
+        expect_equal(as.vector(st_interpolate_aw(a, b, extensive = extensive)[[1]]),
+          as.vector(matrix(values, 12)[i + 1:7, i + 1:7]), tolerance = 1e-6)
+    }
+  }
+})
