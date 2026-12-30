@@ -189,7 +189,7 @@ st_read(in_file)
 #> Band 1 Block=20x20 Type=Byte, ColorInterp=Gray
 #>     Computed Min/Max=74.000,255.000
 #> Reading layer `storms_xyz' from data source 
-#>   `/tmp/Rtmp1c4Nam/file20d074d6167e.gpkg' using driver `GPKG'
+#>   `/tmp/Rtmpx8sdKw/file20ff1d44c954.gpkg' using driver `GPKG'
 #> Simple feature collection with 71 features and 0 fields
 #> Geometry type: LINESTRING
 #> Dimension:     XYZ
