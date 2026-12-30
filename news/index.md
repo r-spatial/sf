@@ -11,19 +11,29 @@
   inverts angles, as it did with distances: for coordinates in degrees,
   a precision of 0.1 degree is now 10, and was 3.05e-05. It no longer
   needs that `units` converts a unit into its inverse, which will be an
-  error
+  error; [\#2667](https://github.com/r-spatial/sf/issues/2667) by
+  [@Enchufa2](https://github.com/Enchufa2)
 
 - the units of coordinate reference systems are created when needed, and
   not when `sf` is installed, so that `sf` does not have to be
-  reinstalled when `units` changes how it stores them
+  reinstalled when `units` changes how it stores them;
+  [\#2667](https://github.com/r-spatial/sf/issues/2667) by
+  [@Enchufa2](https://github.com/Enchufa2)
 
 - consider `POINT(Inf Inf)` more consistently as `POINT EMPTY`;
   [\#2644](https://github.com/r-spatial/sf/issues/2644)
   [\#2646](https://github.com/r-spatial/sf/issues/2646)
 
+- make overlap tolerance in raster-raster
+  [`st_interpolate_aw()`](https://r-spatial.github.io/sf/reference/interpolate_aw.md)
+  relative to cell size;
+  [\#2665](https://github.com/r-spatial/sf/issues/2665)
+
 - [`st_interpolate_aw()`](https://r-spatial.github.io/sf/reference/interpolate_aw.md)
-  involving raster (stars) objects use sparse matrices for overlap
-  franctions; [\#2645](https://github.com/r-spatial/sf/issues/2645)
+  involving raster (stars) objects uses
+  [`Matrix::sparseMatrix()`](https://rdrr.io/pkg/Matrix/man/sparseMatrix.html)
+  for overlap franctions;
+  [\#2645](https://github.com/r-spatial/sf/issues/2645)
 
 ## version 1.1-4
 
