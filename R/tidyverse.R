@@ -194,22 +194,13 @@ rename.sf <- function(.data, ...) {
 		stop("internal error: can't find sf column") # nocov
 
 	agr = st_agr(.data)
-	agr_loc = match(names(agr), setdiff(names(.data), sf_column))
-
-	if (anyNA(agr_loc))
+	if (!all(names(agr) %in% setdiff(names(.data), sf_column)))
 		stop("internal error: can't find `agr` columns") # nocov
 
-	vars_loc = loc[loc %in% agr_loc]
-
-	# https://github.com/r-spatial/sf/issues/1472
-	# but only fixes for the single sfc column case
-	sfcs = which(sapply(.data, inherits, "sfc"))
-	if (length(vars_loc) == 1 && any(vars_loc > sfcs[1])) {
-		w = which(vars_loc > sfcs)
-		vars_loc[w] = vars_loc[w] - 1
-	}
-
-	names(agr)[vars_loc] = names(vars_loc)
+	# match by name: `loc` counts geometry columns, `agr` does not (#1472, #2668)
+	agr_pos = match(names(.data)[loc], names(agr))
+	renamed = !is.na(agr_pos)
+	names(agr)[agr_pos[renamed]] = names(loc)[renamed]
 
 	sf_column_loc_loc = match(sf_column_loc, loc)
 	if (!is.na(sf_column_loc_loc))
