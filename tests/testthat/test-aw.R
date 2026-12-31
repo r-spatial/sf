@@ -175,3 +175,33 @@ test_that("st_interpolate_aw: raster-raster result does not depend on the cell s
     }
   }
 })
+
+test_that("st_interpolate_aw: raster-raster keeps the non-raster dimensions of x", {
+  skip_if_not_installed("stars")
+  suppressPackageStartupMessages(library(stars))
+
+  bb = st_bbox(c(xmin = 0, ymin = 0, xmax = 4, ymax = 4))
+  to = st_as_stars(bb, nx = 2, ny = 3, values = 0)
+  names(attr(to, "dimensions"))[1:2] = c("lon", "lat")
+  attr(attr(to, "dimensions"), "raster")$dimensions = c("lon", "lat")
+  slice = function(i) st_as_stars(bb, nx = 4, ny = 4, values = replace(i * (1:16), i, NA))
+  dates = as.Date("2026-01-01") + 0:2
+  x3 = c(slice(1), slice(2), slice(3), along = list(time = dates))
+  x4 = c(x3, x3 * 10, along = list(band = c("a", "b")))
+
+  for (extensive in c(TRUE, FALSE)) {
+    r3 = st_interpolate_aw(x3, to, extensive = extensive)
+    r4 = st_interpolate_aw(x4, to, extensive = extensive)
+    expect_equal(dim(r3), c(lon = 2, lat = 3, time = 3))
+    expect_equal(dim(r4), c(lon = 2, lat = 3, time = 3, band = 2))
+    expect_equal(st_get_dimension_values(r3, "time"), dates)
+    expect_equal(st_get_dimension_values(r4, "band"), c("a", "b"))
+    expect_equal(st_bbox(r3), st_bbox(to))
+    for (i in 1:3) {
+      ri = as.vector(st_interpolate_aw(slice(i), to, extensive = extensive)[[1]])
+      expect_equal(as.vector(r3[[1]][,,i]), ri)
+      expect_equal(as.vector(r4[[1]][,,i,1]), ri)
+      expect_equal(as.vector(r4[[1]][,,i,2]), 10 * ri)
+    }
+  }
+})
