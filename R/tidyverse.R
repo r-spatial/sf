@@ -737,6 +737,10 @@ register_all_s3_methods = function() {
 	s3_register("s2::as_s2_geography", "sfg")
 	s3_register("s2::as_s2_geography", "sfc")
 	s3_register("s2::as_s2_geography", "sf")
+	s3_register("tinyplot::tinyplot", "sf")
+	s3_register("tinyplot::tinyplot", "sfc")
+	s3_register("tinyplot::tinyplot", "bbox")
+	register_tinythemes()
 	register_vctrs_methods()
 }
 # nocov end
