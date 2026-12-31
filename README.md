@@ -15,7 +15,7 @@
 
 A package that provides [simple features access](https://en.wikipedia.org/wiki/Simple_Features) for R. 
 
-[Blogs, links](#blogs-presentations-vignettes-sp-sf-wiki) • [Cheatsheet](#cheatsheet) • [Installing](#installing)
+[Blogs, links](#books-journal-articles-blogs-presentations-vignettes-sp-sf-wiki) • [Cheatsheet](#cheatsheet) • [Installing](#installing)
 • [Contributing](#contributing) • [Acknowledgment](#acknowledgment) • [How to cite](#how-to-cite)
 
 Package sf:
