@@ -7,6 +7,10 @@
   [\#2673](https://github.com/r-spatial/sf/issues/2673),
   [\#2670](https://github.com/r-spatial/sf/issues/2670)
 
+- [`st_interpolate_aw()`](https://r-spatial.github.io/sf/reference/interpolate_aw.md)
+  for two raster (stars) objects no longer fails when `x` has more than
+  two dimensions, such as time or band
+
 - [`rename()`](https://dplyr.tidyverse.org/reference/rename.html) no
   longer fails, or returns a wrong `agr`, when attribute columns follow
   a geometry column;
