@@ -279,20 +279,26 @@ st_interpolate_aw.stars = function(x, to, extensive, ...) {
 	weigh = function(a, w, extensive) {
 		d = dim(a)
 		dim(a) = c(prod(d[1:2]), prod(d[-(1:2)]))
-		ret = structure(as.matrix(w %*% a), dim = c(nrow(w), ifelse(length(d) <= 2, 1, d[-(1:2)])))
+		ret = as.matrix(w %*% a)
 		rs = Matrix::rowSums(w)
 		ret[rs == 0.,] = NA
 		if (! extensive)
 			ret = ret / rs
-		ret
+		structure(ret, dim = c(nrow(w), if (length(d) <= 2) 1 else d[-(1:2)]))
 	}
 
 	if (inherits(to, "stars") && stars::st_raster_type(to) %in% c("regular", "rectilinear") && 
 			stars::st_raster_type(x) %in% c("regular", "rectilinear")) {
 		w = intersection_fractions(x, to)
 		ret = lapply(x, weigh, Matrix::t(w), extensive)
-		ret = lapply(ret, structure, dim = dim(to))
-		stars::st_as_stars(ret, dimensions = stars::st_dimensions(to))
+		# raster dimensions from to, any further dimensions (time, band) from x:
+		dm = stars::st_dimensions(x)
+		dm_to = stars::st_dimensions(to)
+		dm[1:2] = dm_to[1:2]
+		names(dm)[1:2] = names(dm_to)[1:2]
+		attr(dm, "raster") = attr(dm_to, "raster")
+		ret = lapply(ret, structure, dim = c(dim(to)[1:2], dim(x)[-(1:2)]))
+		stars::st_as_stars(ret, dimensions = dm)
 	} else if (stars::st_raster_type(x) == "regular" && 
 			compareVersion(gsub("[a-zA-Z].+$", "", sf_extSoftVersion()[["GEOS"]]), "3.14.0") > -1) {
 		if (isTRUE(st_is_longlat(x)))

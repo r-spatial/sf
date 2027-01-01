@@ -2,6 +2,8 @@
 
 * Preserve agr values in `rename_with()` ; #2673, #2670
 
+* `st_interpolate_aw()` for two raster (stars) objects no longer fails when `x` has more than two dimensions, such as time or band
+
 * `rename()` no longer fails, or returns a wrong `agr`, when attribute columns follow a geometry column; #2668
 
 * `st_set_precision()` inverts angles, as it did with distances: for coordinates in degrees, a precision of 0.1 degree is now 10, and was 3.05e-05. It no longer needs that `units` converts a unit into its inverse, which will be an error; #2667 by @Enchufa2
