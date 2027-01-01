@@ -284,6 +284,26 @@ test_that("`rename()` keeps `agr` when attributes follow a geometry column (#266
 	)
 })
 
+test_that("`rename_with()` keeps `agr` values aligned with attributes (#2670)", {
+	skip_if_not_installed("dplyr")
+	pt = st_sfc(st_point(0:1))
+
+	x = st_sf(g = 1, n = 2, m = 3, geometry = pt)
+	st_agr(x) = c(g = "identity", n = "constant", m = "aggregate")
+
+	out = dplyr::rename_with(x, toupper, "n")
+	expect_identical(st_agr(out), st_agr(c(g = "identity", N = "constant", m = "aggregate")))
+	expect_identical(
+		st_agr(dplyr::rename(out, G = g)),
+		st_agr(c(G = "identity", N = "constant", m = "aggregate"))
+	)
+
+	y = st_as_sf(dplyr::tibble(geometry = pt, g = 1, n = 2, m = 3))
+	st_agr(y) = c(g = "identity", n = "constant", m = "aggregate")
+	out = dplyr::rename_with(y, \(nm) paste0("v", seq_along(nm)))
+	expect_identical(st_agr(out), st_agr(c(v2 = "identity", v3 = "constant", v4 = "aggregate")))
+})
+
 test_that("`rename_with()` correctly changes the sf_column attribute (#2215)", {
 	skip_if_not_installed("dplyr")
 	
