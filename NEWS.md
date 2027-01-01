@@ -2,7 +2,9 @@
 
 * add `tinyplot::tinyplot()` methods for `sf`, `sfc` and `bbox` objects.
   Includes built-in support for legends, facets, graticules, and map-appropriate
-  themes. See `?tinyplot.sf`. XXX by @grantmcdermott
+  themes. See `?tinyplot.sf`. #2672 by @grantmcdermott
+
+* Preserve agr values in `rename_with()` ; #2673, #2670
 
 * `rename()` no longer fails, or returns a wrong `agr`, when attribute columns follow a geometry column; #2668
 
