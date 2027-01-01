@@ -110,9 +110,12 @@ Suggests:
     tibble (>= 1.4.1),
     tidyr (>= 1.2.0),
     tidyselect (>= 1.0.0),
+    tinyplot (> 0.8.1),
     tmap (>= 2.0),
     vctrs,
     wk (>= 0.9.0)
+Remotes:
+    grantmcdermott/tinyplot
 LinkingTo: 
     Rcpp
 VignetteBuilder: 
@@ -149,6 +152,7 @@ Collate:
     'arith.R'
     'tidyverse.R'
     'tidyverse-vctrs.R'
+    'tinyplot.R'
     'cast_sfg.R'
     'cast_sfc.R'
     'graticule.R'
