@@ -2,6 +2,11 @@
 
 ## version 1.1-5
 
+- Preserve agr values in
+  [`rename_with()`](https://dplyr.tidyverse.org/reference/rename.html) ;
+  [\#2673](https://github.com/r-spatial/sf/issues/2673),
+  [\#2670](https://github.com/r-spatial/sf/issues/2670)
+
 - [`rename()`](https://dplyr.tidyverse.org/reference/rename.html) no
   longer fails, or returns a wrong `agr`, when attribute columns follow
   a geometry column;
