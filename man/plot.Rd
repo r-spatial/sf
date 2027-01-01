@@ -303,7 +303,8 @@ nc = st_read(system.file("gpkg/nc.gpkg", package="sf"), quiet = TRUE)
 # plot single attribute, auto-legend:
 plot(nc["SID74"])
 # plot multiple:
-plot(nc[c("SID74", "SID79")]) # better use ggplot2::geom_sf to facet and get a single legend!
+# (use ggplot2::geom_sf() or tinyplot::plt() to facet and get a single legend!)
+plot(nc[c("SID74", "SID79")])
 # adding to a plot of an sf object only works when using reset=FALSE in the first plot:
 plot(nc["SID74"], reset = FALSE)
 plot(st_centroid(st_geometry(nc)), add = TRUE)

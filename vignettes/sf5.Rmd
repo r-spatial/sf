@@ -17,7 +17,7 @@ vignette: >
 This vignette describes the functions in `sf` that can help to plot 
 simple features. It tries to be complete about the plot methods 
 `sf` provides, and give examples and pointers to options to plot
-simple feature objects with other packages (mapview, tmap, ggplot2).
+simple feature objects with other packages (mapview, tmap, ggplot2, tinyplot).
 
 # Plot methods for `sf` and `sfc` objects
 
@@ -183,6 +183,37 @@ ggplot() +
   facet_wrap(~VAR, ncol = 1) +
   scale_y_continuous(breaks = 34:36)
 ```
+
+## tinyplot
+
+Package [`tinyplot`](https://grantmcdermott.com/tinyplot/) provides a
+lightweight extension of the base R graphics system. It offers similar functionality
+to `ggplot2` by supporting automatic legends, facets and themes, but comes with
+no dependencies beyond base R. The `tinyplot()` (alias, `plt()`) function has
+dedicated methods for `sf` objects. Attributes are mapped to colors, facets, etc.
+with one-sided formulas:
+
+```{r echo=FALSE}
+has_tinyplot = requireNamespace("tinyplot", quietly = TRUE) &&
+	utils::packageVersion("tinyplot") > "0.8.1"
+```
+```{r eval=has_tinyplot}
+library(tinyplot)
+plt(nc, fill = ~BIR74)
+```
+
+Facets share a single legend. Package `sf` also provides dedicated themes for
+maps, here `"map"`:
+```{r eval=has_tinyplot}
+plt(nc2, fill = ~SID, facet = ~VAR, facet.args = list(ncol = 1), theme = "map")
+```
+
+The graticule and degree labels also work for projected data:
+```{r eval=has_tinyplot}
+plt(usa, theme = "map")
+```
+
+See `?tinyplot.sf` for more examples, including map layers, insets, etc.
 
 ## mapview
 
