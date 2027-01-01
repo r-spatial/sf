@@ -186,12 +186,12 @@ ggplot() +
 
 ## tinyplot
 
-Package [`tinyplot`](https://grantmcdermott.com/tinyplot/) provides a
-lightweight extension of the base R graphics system. It offers similar functionality
-to `ggplot2` by supporting automatic legends, facets and themes, but comes with
-no dependencies beyond base R. The `tinyplot()` (alias, `plt()`) function has
-dedicated methods for `sf` objects. Attributes are mapped to colors, facets, etc.
-with one-sided formulas:
+Package [`tinyplot`](https://grantmcdermott.com/tinyplot/) is a lightweight
+(zero-dependency) extension of the base R graphics system. It offers similar
+functionality to `ggplot2` by supporting automatic legends, facets and themes,
+but is built on top of `graphics` rather than `grid`. The main `tinyplot()` (alias,
+`plt()`) function has dedicated methods for `sf` objects. Attributes are mapped
+to colors, facets, etc. with one-sided formulas:
 
 ```{r echo=FALSE}
 has_tinyplot = requireNamespace("tinyplot", quietly = TRUE) &&
