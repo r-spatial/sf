@@ -1,5 +1,7 @@
 # version 1.1-5
 
+* multiplying or dividing an `sfc` by a negative number no longer swaps the minima and maxima of its bounding box
+
 * Preserve agr values in `rename_with()` ; #2673, #2670
 
 * `st_interpolate_aw()` for two raster (stars) objects no longer fails when `x` has more than two dimensions, such as time or band

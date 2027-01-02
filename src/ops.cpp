@@ -68,6 +68,10 @@ void transform_bbox(SEXP &feature, SEXP &value, int mult) {
 		p_bbox[2] = p_bbox[2] * p_value[0];
 		p_bbox[1] = p_bbox[1] * p_value[1 % LENGTH(value)];
 		p_bbox[3] = p_bbox[3] * p_value[1 % LENGTH(value)];
+		if (p_bbox[0] > p_bbox[2]) // negative multiplier
+			std::swap(p_bbox[0], p_bbox[2]);
+		if (p_bbox[1] > p_bbox[3])
+			std::swap(p_bbox[1], p_bbox[3]);
 	} else {
 		p_bbox[0] = p_bbox[0] + p_value[0];
 		p_bbox[2] = p_bbox[2] + p_value[0];
